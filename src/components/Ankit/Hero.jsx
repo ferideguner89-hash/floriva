@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react'
-// import HeroImg from "./assets/img/home.png"
 import HeroImg from "./img/home.png"
 import {useNavigate} from "react-router-dom"
 import { useDispatch, useSelector } from 'react-redux'
@@ -24,23 +23,22 @@ export default function Hero() {
              <section className="home" id="home">
                 <div className="home__container container grid">
                     <img src={HeroImg} alt="" className="home__img" />
-                    {/* <img src={Try} alt="" className="home__img"/> */}
 
                     <div className="home__data">
                         <h1 className="home__title">
                             {/* Plants will make <br/> your life better */}
-                            Discover and Buy  <br/> Beautiful Plants 
+                            Güzel Bitkiler <br/> Keşfedin
                         </h1>
                         <p className="home__description">
-                        Grow your world with our green treasures. Find your perfect plant companion today.
+                        Yaşam alanınıza yeşil bir dokunuş katacak bitkiyi bulun.
                         </p>
                         <a onClick={handleClick} className="button button--flex">
-                            Explore <i className="ri-arrow-right-down-line button__icon"></i>
+                            Keşfet <i className="ri-arrow-right-down-line button__icon"></i>
                         </a>
                     </div>
 
                     <div className="home__social">
-                        <span className="home__social-follow">Follow Us</span>
+                        <span className="home__social-follow">Bizi Takip Edin</span>
 
                         <div className="home__social-links">
                             <a href="https://www.facebook.com/" target="_blank" className="home__social-link">

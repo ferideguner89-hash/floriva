@@ -1,67 +1,49 @@
-import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import React, { useEffect, useRef } from "react";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { useSelector } from "react-redux";
-import User from "./User";
+import User from "./KullaniciHesabi";
 import { BsCartFill } from "react-icons/bs";
+import { BiUserCircle } from "react-icons/bi";
+import { sepetKayitlari } from "../../Redux/sepet";
+import "./Navbar.css";
 
 export default function Navbar() {
-  const [currentTheme, setCurrentTheme] = React.useState("dark");
-
-  const themeButtonRef = useRef(null);
-
-  const darkTheme = "dark-theme";
-  const iconTheme = "ri-sun-line";
-
-  const navigate = useNavigate();
+  const [dark, setDark] = React.useState(() => localStorage.getItem("selected-theme") === "dark");
+  const menuRef = useRef(null);
+  const toggleRef = useRef(null);
   const location = useLocation();
 
-  const selectedTheme = localStorage.getItem("selected-theme");
-  const selectedIcon = localStorage.getItem("selected-icon");
-
-  const [currentIcon, setCurrentIcon] = React.useState(getCurrentIcon());
-
-  const isAuth = useSelector((state) => state.AuthReducer.isAuth);
+  const { isAuth, loginUser } = useSelector((state) => state.AuthReducer);
+  const sepetteUrunVar = useSelector(sepetKayitlari).length > 0;
 
   useEffect(() => {
-    if (selectedTheme) {
-      setCurrentTheme(selectedTheme);
-      setCurrentIcon(selectedIcon);
-    }
-  }, []);
+    document.body.classList.toggle("dark-theme", dark);
+  }, [dark]);
 
-  function getCurrentTheme() {
-    return currentTheme === "dark" ? "dark" : "light";
-  }
-
-  function getCurrentIcon() {
-    return themeButtonRef.current &&
-      themeButtonRef.current.classList.contains(iconTheme)
-      ? "ri-moon-line"
-      : "ri-sun-line";
-  }
+  useEffect(() => {
+    window.bootstrap?.Collapse.getInstance(menuRef.current)?.hide();
+  }, [location.key]);
 
   function toggleTheme() {
-    document.body.classList.toggle(darkTheme);
-    themeButtonRef.current.classList.toggle(iconTheme);
+    setDark(!dark);
+    localStorage.setItem("selected-theme", dark ? "light" : "dark");
+    localStorage.setItem("selected-icon", dark ? "ri-moon-line" : "ri-sun-line");
+  }
 
-    setCurrentTheme(getCurrentTheme());
-    setCurrentIcon(getCurrentIcon());
-
-    localStorage.setItem("selected-theme", getCurrentTheme());
-    localStorage.setItem("selected-icon", getCurrentIcon());
+  function closeWithEscape(event) {
+    const menu = menuRef.current;
+    if (event.key !== "Escape" || !menu.classList.contains("show") || menu.querySelector(".dropdown-menu.show")) return;
+    const collapse = window.bootstrap?.Collapse.getInstance(menu);
+    if (collapse) {
+      event.preventDefault();
+      collapse.hide();
+      toggleRef.current.focus();
+    }
   }
 
   const handleTop = () => {
     window.scrollTo(0, 0);
-  };
-
-  const handleLoginNavigation = () => {
-    navigate("/loginPage");
-  };
-
-  const handleCartNavigation = () => {
-    navigate("/cart");
   };
 
   return (
@@ -74,8 +56,8 @@ export default function Navbar() {
             : "block",
       }}
     >
-      <nav className="navbar navbar-expand-lg sticky-top whiteBg">
-        <div className="container text-black text-center text-md-start">
+      <nav className="navbar navbar-expand-xl sticky-top whiteBg floriva-navbar" aria-label="Ana gezinme" onKeyDown={closeWithEscape}>
+        <div className="container-fluid floriva-navbar__inner">
 
           {/* FLORIVA LOGO */}
           <Link
@@ -86,40 +68,27 @@ export default function Navbar() {
             <i className="ri-leaf-line nav__logo-icon"></i> Floriva
           </Link>
 
-          {/* MOBİL TEMA BUTONU */}
-          <div
-            className="nav__btns d-lg-none"
-            style={{ position: "relative", right: "-45px" }}
-          >
-            <i
-              className={`ri-moon-line change-theme ${currentIcon}`}
-              id="theme-button"
-              ref={themeButtonRef}
-              onClick={toggleTheme}
-            ></i>
-          </div>
-
           {/* MOBİL HAMBURGER MENÜ */}
           <button
-            style={{ position: "relative" }}
-            className="border-0 d-lg-none bg-transparent pe-3"
+            className="navbar-toggler floriva-navbar__icon floriva-navbar__toggle"
+            ref={toggleRef}
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#navbarText"
             aria-controls="navbarText"
             aria-expanded="false"
-            aria-label="Menüyü aç"
+            aria-label="Ana menü"
           >
             <GiHamburgerMenu
-              className="fs-1"
-              style={{ color: "rgb(62,101,83)" }}
+              className="fs-2"
+              aria-hidden="true"
             />
           </button>
 
-          <div className="collapse navbar-collapse" id="navbarText">
+          <div className="collapse navbar-collapse floriva-navbar__collapse" id="navbarText" ref={menuRef}>
 
             {/* ANA MENÜ */}
-            <ul className="navbar-nav mx-auto mb-2 mb-lg-0 ps-4 ps-lg-0">
+            <ul className="navbar-nav floriva-navbar__links">
 
               {/* ANA SAYFA */}
               <li className="nav-item">
@@ -134,15 +103,14 @@ export default function Navbar() {
 
               {/* ÜRÜNLERİMİZ */}
               <li className="nav-item dropdown">
-                <a
+                <button
                   className="nav-link dropdown-toggle fw-bold nav__link"
-                  href="#urunler"
-                  role="button"
+                  type="button"
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
                 >
                   Ürünlerimiz
-                </a>
+                </button>
 
                 <ul className="dropdown-menu">
                   <li>
@@ -173,15 +141,14 @@ export default function Navbar() {
 
               {/* BAKIM REHBERİ */}
               <li className="nav-item dropdown">
-                <a
+                <button
                   className="nav-link dropdown-toggle fw-bold nav__link"
-                  href="#bakim"
-                  role="button"
+                  type="button"
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
                 >
                   Bakım Rehberi
-                </a>
+                </button>
 
                 <ul className="dropdown-menu">
                   <li>
@@ -257,50 +224,54 @@ export default function Navbar() {
                 </NavLink>
               </li>
 
+              <li className="nav-item dropdown">
+                <button className="nav-link dropdown-toggle fw-bold nav__link" type="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+                  Birimlerimiz
+                </button>
+                <ul className="dropdown-menu dropdown-menu-xl-end">
+                  <li><Link className="dropdown-item" to="/birimler#cicek-tasarim">Çiçek Tasarım ve Aranjman</Link></li>
+                  <li><Link className="dropdown-item" to="/birimler#bitki-danismanlik">Bitki Bakım ve Danışmanlık</Link></li>
+                  <li><Link className="dropdown-item" to="/birimler#musteri-iliskileri">Müşteri İlişkileri</Link></li>
+                </ul>
+              </li>
             </ul>
 
-            {/* SAĞ TARAF - GİRİŞ / SEPET */}
-            <div className="d-flex flex-column flex-lg-row">
+            <div className="floriva-navbar__account">
 
-              {isAuth ? (
+              {isAuth && loginUser.role === "admin" ? (
+                <Link to="/admin" aria-label="Yönetim Paneli" className="btn btn-2 fw-bold mx-lg-0">
+                  <BiUserCircle className="fs-2" style={{ color: "rgb(62,101,83)" }} />
+                </Link>
+              ) : isAuth ? (
                 <User />
               ) : (
-                <a
-                  onClick={handleLoginNavigation}
-                  style={{ cursor: "pointer" }}
-                  className="fw-bold nav__link px-4 m-3 m-lg-0 mx-lg-3"
+                <Link
+                  to="/loginPage"
+                  className="fw-bold nav__link floriva-navbar__login"
                 >
-                  Giriş
-                </a>
+                  Giriş Yap
+                </Link>
               )}
-
-              {isAuth ? (
-                <a
-                  onClick={handleCartNavigation}
-                  className="nav__link mt-1 me-3"
-                >
-                  <BsCartFill
-                    className="fs-3"
-                    style={{
-                      cursor: "pointer",
-                      color: "rgb(62,101,83)",
-                    }}
-                  />
-                </a>
-              ) : null}
-
-              {/* MASAÜSTÜ TEMA BUTONU */}
-              <div className="nav__btns d-none d-lg-flex">
-                <i
-                  className={`ri-moon-line change-theme ${currentIcon}`}
-                  id="theme-button"
-                  ref={themeButtonRef}
-                  onClick={toggleTheme}
-                ></i>
-              </div>
 
             </div>
           </div>
+
+          {isAuth || sepetteUrunVar ? (
+            <Link to="/cart" aria-label="Sepetim" className="nav__link floriva-navbar__icon floriva-navbar__cart">
+              <BsCartFill className="fs-3" aria-hidden="true" />
+            </Link>
+          ) : null}
+
+          <button
+            className="floriva-navbar__icon floriva-navbar__theme change-theme"
+            type="button"
+            aria-label={dark ? "Açık temaya geç" : "Koyu temaya geç"}
+            onClick={toggleTheme}
+          >
+            <i className={dark ? "ri-sun-line" : "ri-moon-line"} aria-hidden="true" />
+          </button>
+
         </div>
       </nav>
     </div>

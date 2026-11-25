@@ -1,0 +1,34 @@
+.floriva-panel {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--first-color-light);
+  border-radius: 18px;
+  color: var(--text-color);
+  background: var(--container-color);
+  scroll-margin-top: 6rem;
+}
+.floriva-sayfa h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+.floriva-sayfa__gorsel {
+  display: block;
+  width: 100%;
+  height: clamp(13rem, 26vw, 20rem);
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--first-color-lighten);
+}
+.floriva-sayfa__ikon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  color: var(--first-color);
+  background: var(--first-color-lighten);
+  font-size: 1.25rem;
+}
+.floriva-sayfa a:not(.button) { color: var(--title-color); text-decoration: underline; }
+.floriva-sayfa :focus-visible {
+  outline: 2px solid var(--title-color);
+  outline-offset: 3px;
+}
+.floriva-harita { width: 100%; min-height: 22rem; border: 0; border-radius: 12px; }
+.floriva-grafik { position: relative; height: 16rem; }

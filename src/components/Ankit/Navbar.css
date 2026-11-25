@@ -1,0 +1,129 @@
+.floriva-navbar {
+  padding-block: 0.375rem;
+  max-width: 100vw;
+}
+
+.floriva-navbar__inner {
+  max-width: 1440px;
+  padding-inline: clamp(0.75rem, 2vw, 2rem);
+  column-gap: clamp(0.2rem, 0.65vw, 0.7rem);
+}
+
+.floriva-navbar .navbar-brand {
+  order: 1;
+  flex: 0 0 auto;
+  margin-inline-end: auto;
+}
+
+.floriva-navbar__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  padding: 0;
+}
+
+.floriva-navbar__cart { order: 2; }
+.floriva-navbar__theme { order: 3; }
+.floriva-navbar__toggle { order: 4; }
+
+.floriva-navbar__cart,
+.floriva-navbar__toggle {
+  color: rgb(62, 101, 83);
+}
+
+.floriva-navbar__collapse {
+  order: 5;
+  min-width: 0;
+}
+
+.floriva-navbar__links .nav-link,
+.floriva-navbar__login,
+.floriva-navbar__links .dropdown-item {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.floriva-navbar__links .nav-link {
+  padding-inline: 0.65rem;
+  text-align: start;
+}
+
+.floriva-navbar__login {
+  justify-content: center;
+  padding-inline: 0.65rem;
+  white-space: nowrap;
+}
+
+.floriva-navbar__account {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.floriva-navbar :is(a, button):focus-visible {
+  outline: 2px solid var(--first-color);
+  outline-offset: -2px;
+}
+
+@media (max-width: 1199.98px) {
+  .floriva-navbar__collapse.show {
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+  }
+
+  .floriva-navbar__links {
+    margin-block: 0.5rem 0;
+  }
+
+  .floriva-navbar__links .nav-link {
+    width: 100%;
+  }
+
+  .floriva-navbar__links .dropdown-item {
+    white-space: normal;
+  }
+}
+
+@media (min-width: 1200px) {
+  .floriva-navbar .navbar-brand {
+    margin-inline-end: 0;
+  }
+
+  .floriva-navbar__collapse {
+    order: 2;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: clamp(0.25rem, 1vw, 1rem);
+  }
+
+  .floriva-navbar__links {
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.1rem, 0.55vw, 0.65rem);
+  }
+
+  .floriva-navbar__links .nav-link {
+    padding-inline: clamp(0.35rem, 0.6vw, 0.65rem);
+    white-space: nowrap;
+  }
+
+  .floriva-navbar__links .nav-link,
+  .floriva-navbar__login {
+    font-size: clamp(0.875rem, 1.12vw, 1rem);
+  }
+
+  .floriva-navbar__account {
+    flex: 0 0 auto;
+  }
+
+  .floriva-navbar__cart { order: 3; }
+  .floriva-navbar__theme { order: 4; }
+}
