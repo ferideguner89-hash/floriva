@@ -1,0 +1,17 @@
+.floriva-hesap {
+  --hesap-ust-bosluk: clamp(1.25rem, 3vw, 2rem);
+  padding-block: calc(var(--hesap-navbar-height, 0px) + var(--hesap-ust-bosluk)) 3rem;
+  overflow-wrap: anywhere;
+}
+
+.floriva-hesap h1 {
+  margin-block-end: 1rem;
+}
+
+.floriva-hesap__siparisler {
+  margin-block-start: clamp(1.75rem, 4vw, 3rem);
+}
+
+.floriva-hesap__siparis-basligi {
+  scroll-margin-block-start: calc(var(--hesap-navbar-height, 0px) + var(--hesap-ust-bosluk));
+}

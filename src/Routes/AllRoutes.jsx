@@ -1,9 +1,11 @@
 import React from "react";
-import { Route, Routes } from "react-router-dom";
+import { Link, Navigate, Route, Routes } from "react-router-dom";
+import FlorivaSayfa from "../components/Ankit/FlorivaSayfa";
 
-import Home from "../components/Ankit/Home";
-import ProductSection from "../components/Ankit/ProductSection";
-import AboutSection from "../components/Ankit/AboutSection";
+import Home from "../components/Ankit/AnaSayfa";
+import Duyurular from "../components/Ankit/Duyurular/Duyurular";
+import ProductSection from "../components/Ankit/UrunKatalogu";
+import AboutSection from "../components/Ankit/Hakkimizda";
 
 import SaksiBitkileri from "../components/Ankit/SaksiBitkileri";
 import CicekBuketleri from "../components/Ankit/CicekBuketleri";
@@ -16,19 +18,21 @@ import MevsimselBakim from "../components/Ankit/MevsimselBakim";
 import MisyonVizyon from "../components/Ankit/MisyonVizyon";
 import Bagis from "../components/Ankit/Bagis";
 import Iletisim from "../components/Ankit/Iletisim";
+import Birimlerimiz from "../components/Ankit/Birimlerimiz";
+import SayilarlaFloriva from "../components/Ankit/SayilarlaFloriva";
 
-import AdminSidebar from "../components/Ankit/AdminPage/AdminSidebar";
-import Login from "../components/Ankit/Login";
-import Signup from "../components/Ankit/Signup";
-import SingleProductPage from "../components/Ankit/SingleProductPage";
-import User from "../components/Ankit/User";
-import Cart from "../components/Ankit/Cart";
+import AdminSidebar from "../components/Ankit/AdminPage/YonetimPaneli";
+import Login from "../components/Ankit/Giris";
+import SingleProductPage from "../components/Ankit/UrunDetay";
+import BuketDetay from "../components/Ankit/BuketDetay";
+import User from "../components/Ankit/KullaniciHesabi";
+import Cart from "../components/Ankit/Sepet";
 
 import PrivateRoute from "./PrivateRoute";
 
-import Payment from "../components/Payment/Payment";
+import Payment from "../components/Payment/SiparisOzeti";
 
-import { AdminEditProduct } from "../components/Ankit/AdminPage/Pages/AdminEditProduct";
+import { AdminEditProduct } from "../components/Ankit/AdminPage/Pages/AdminUrunDuzenle";
 
 export default function AllRoutes() {
   return (
@@ -37,6 +41,7 @@ export default function AllRoutes() {
 
         {/* ANA SAYFA */}
         <Route path="/" element={<Home />} />
+        <Route path="/duyurular" element={<Duyurular />} />
 
         {/* ÜRÜNLER */}
         <Route path="/products" element={<ProductSection />} />
@@ -54,34 +59,35 @@ export default function AllRoutes() {
         <Route path="/mission-vision" element={<MisyonVizyon />} />
         <Route path="/donation" element={<Bagis />} />
         <Route path="/contact" element={<Iletisim />} />
+        <Route path="/birimler" element={<Birimlerimiz />} />
+        <Route path="/sayilarla-floriva" element={<SayilarlaFloriva />} />
 
         {/* KULLANICI */}
-        <Route path="/signup" element={<Signup />} />
+        <Route path="/signup" element={<Navigate to="/loginPage" replace />} />
         <Route path="/loginPage" element={<Login />} />
-        <Route path="/user" element={<User />} />
+        <Route path="/user" element={<PrivateRoute role="user"><User profilePage /></PrivateRoute>} />
 
         {/* SEPET */}
-        <Route
-          path="/cart"
-          element={
-            <PrivateRoute>
-              <Cart />
-            </PrivateRoute>
-          }
-        />
+        <Route path="/cart" element={<Cart />} />
 
         {/* ÖDEME */}
         <Route path="/payment" element={<Payment />} />
 
         {/* ÜRÜN DETAY */}
         <Route path="/signlePage/:id" element={<SingleProductPage />} />
+        <Route path="/urun/:slug" element={<BuketDetay />} />
 
         {/* ADMIN */}
-        <Route path="/admin" element={<AdminSidebar />} />
+        <Route path="/admin" element={<PrivateRoute role="admin"><AdminSidebar /></PrivateRoute>} />
         <Route
           path="/adminEditProduct/:id"
-          element={<AdminEditProduct />}
+          element={<PrivateRoute role="admin"><AdminEditProduct /></PrivateRoute>}
         />
+        <Route path="*" element={
+          <FlorivaSayfa baslik="404 · Sayfa bulunamadı" aciklama="Aradığınız sayfa taşınmış olabilir.">
+            <Link className="button" to="/">Ana Sayfaya Dön</Link>
+          </FlorivaSayfa>
+        } />
 
       </Routes>
     </div>

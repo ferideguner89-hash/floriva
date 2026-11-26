@@ -1,112 +1,119 @@
 import React from 'react'
 import styled from 'styled-components'
+import yerelGorsel from "./img/about.png"
+
+function gorselYedegi(event) {
+  if (event.currentTarget.getAttribute("src") !== yerelGorsel) {
+    event.currentTarget.src = yerelGorsel
+  }
+}
 
 export default function Capsule() {
   return (
     <DIV>
       
             <h2 className="section__title-center">
-            Why We are  <br/> Different  Others
+            Floriva’yı <br/> farklı kılanlar
                 </h2>
-        <div class="container mt-5 mb-5 pt-lg-5">
+        <div className="container mt-5 mb-5 pt-lg-5">
 
 
-  <div class="card-left border" >
-    <div class="card-image">
-      <img src='https://5.imimg.com/data5/WX/YO/LT/SELLER-90188891/house-plants.jpg'/>
+  <div className="card-left border" >
+    <div className="card-image">
+      <img src='https://5.imimg.com/data5/WX/YO/LT/SELLER-90188891/house-plants.jpg' alt="" loading="lazy" onError={gorselYedegi}/>
     </div>
-    <div class="card-text">
-        <h5 className='fw-bold'>Wide Plant Variety</h5>
-      <p>Diversity in plant species worldwide</p>
-    </div>
-  </div>
-
-
-  <div class="card-top border" >
-    <div class="card-image">
-      <img src='https://img.freepik.com/premium-photo/sustainable-living-photograph-eco-friendly-practices-daily-life_977107-714.jpg'/>
-    </div>
-    <div class="card-text">
-    <h5 className='fw-bold'>Eco-Friendly Practices</h5>
-      <p>Sustainable, Earth-conscious actions for a greener future.</p>
+    <div className="card-text">
+        <h5 className='fw-bold'>Geniş bitki seçkisi</h5>
+      <p>Farklı türlerde çiçekler ve bitkiler.</p>
     </div>
   </div>
 
 
-  <div class="card-right border" >
-    <div class="card-image">
-      <img src='https://secretgardens.co.nz/wp-content/uploads/2023/02/DSC_0475.jpg'/>
+  <div className="card-top border" >
+    <div className="card-image">
+      <img src='https://img.freepik.com/premium-photo/sustainable-living-photograph-eco-friendly-practices-daily-life_977107-714.jpg' alt="" loading="lazy" onError={gorselYedegi}/>
     </div>
-    <div class="card-text">
-    <h5 className='fw-bold'>Local and Hand-Grown</h5>
-      <p>Hand-cultivated products for community support.</p>
+    <div className="card-text">
+    <h5 className='fw-bold'>Çevreye duyarlı uygulamalar</h5>
+      <p>Daha yeşil bir gelecek için sürdürülebilir uygulamalar.</p>
     </div>
   </div>
 
 
-  <div class="card-right border" >
-    <div class="card-image">
-    <img src='https://images.contentstack.io/v3/assets/blt4b058df675b2da42/blta177163d39512cd1/6514569705fa06bd6df4ce5a/060922_JZ_A_0227.jpg'/>
+  <div className="card-right border" >
+    <div className="card-image">
+      <img src='https://secretgardens.co.nz/wp-content/uploads/2023/02/DSC_0475.jpg' alt="" loading="lazy" onError={gorselYedegi}/>
     </div>
-    <div class="card-text">
-        <h5 className='fw-bold'>Online Plant Care</h5>
-      <p>Digital tips for nurturing healthy plants remotely.</p>
+    <div className="card-text">
+    <h5 className='fw-bold'>Yerelde yetiştirilen bitkiler</h5>
+      <p>Özenle yetiştirilen bitkilerle yerel üretime destek.</p>
+    </div>
+  </div>
+
+
+  <div className="card-right border" >
+    <div className="card-image">
+    <img src='https://images.contentstack.io/v3/assets/blt4b058df675b2da42/blta177163d39512cd1/6514569705fa06bd6df4ce5a/060922_JZ_A_0227.jpg' alt="" loading="lazy" onError={gorselYedegi}/>
+    </div>
+    <div className="card-text">
+        <h5 className='fw-bold'>Çevrimiçi bakım rehberi</h5>
+      <p>Bitkilerinizin sağlıklı gelişimi için bakım önerileri.</p>
     </div>
   </div>
 
   
-  <div class="card-left border" >
-    <div class="card-image">
-      <img src='https://media.istockphoto.com/id/1367939073/photo/businessman-using-tablet-and-laptop-analyzing-sales-data-and-economic-growth-graph-chart.jpg?s=612x612&w=0&k=20&c=SEELREH2KeXpqMCEMa2WHNrc4IsDQUvlvk8Upz_TtTg='/>
+  <div className="card-left border" >
+    <div className="card-image">
+      <img src='https://media.istockphoto.com/id/1367939073/photo/businessman-using-tablet-and-laptop-analyzing-sales-data-and-economic-growth-graph-chart.jpg?s=612x612&w=0&k=20&c=SEELREH2KeXpqMCEMa2WHNrc4IsDQUvlvk8Upz_TtTg=' alt="" loading="lazy" onError={gorselYedegi}/>
     </div>
-    <div class="card-text">
-    <h5 className='fw-bold'>Competitive Pricing</h5>
-      <p>Competitive and affordable product pricing strategies</p>
-    </div>
-  </div>
-  <div class="card-top border" >
-    <div class="card-image">
-      <img src='https://www.shutterstock.com/image-photo/delivery-orchid-flowers-singapore-botanic-260nw-90300217.jpg'/>
-    </div>
-    <div class="card-text">
-    <h5 className='fw-bold'>Delivery and Shipping</h5>
-      <p>Efficient shipping and delivery services</p>
+    <div className="card-text">
+    <h5 className='fw-bold'>Uygun fiyatlar</h5>
+      <p>Farklı bütçelere uygun ürün seçenekleri.</p>
     </div>
   </div>
-  <div class="card-bottom border" >
-    <div class="card-image">
-      <img src='https://img.freepik.com/free-photo/young-child-with-small-plants-by-window_23-2148831419.jpg?size=626&ext=jpg&ga=GA1.1.386372595.1698192000&semt=ais'/>
+  <div className="card-top border" >
+    <div className="card-image">
+      <img src='https://www.shutterstock.com/image-photo/delivery-orchid-flowers-singapore-botanic-260nw-90300217.jpg' alt="" loading="lazy" onError={gorselYedegi}/>
     </div>
-    <div class="card-text">
-    <h5 className='fw-bold'>Plant Health Guarantee</h5>
-      <p>Assurance of plant well-being and quality</p>
-    </div>
-  </div>
-  <div class="card-left border" >
-    <div class="card-image">
-    <img src='https://www.shutterstock.com/image-photo/courier-delivering-gift-box-floral-260nw-650680966.jpg'/>
-    </div>
-    <div class="card-text">
-    <h5 className='fw-bold'>Gift Services</h5>
-      <p>Specialized gift-giving and wrapping solutions</p>
+    <div className="card-text">
+    <h5 className='fw-bold'>Kargo ve teslimat</h5>
+      <p>Özenli paketleme ve teslimat.</p>
     </div>
   </div>
-  <div class="card-bottom border" >
-    <div class="card-image">
-      <img src='https://media.istockphoto.com/id/1364679535/photo/man-teaching-children-about-plants-in-community-garden.jpg?s=612x612&w=0&k=20&c=bV8c4vx4-zYc_kW9PxE94IJ9dA_vT9zP3BmvgKABtyk='/>
+  <div className="card-bottom border" >
+    <div className="card-image">
+      <img src='https://img.freepik.com/free-photo/young-child-with-small-plants-by-window_23-2148831419.jpg?size=626&ext=jpg&ga=GA1.1.386372595.1698192000&semt=ais' alt="" loading="lazy" onError={gorselYedegi}/>
     </div>
-    <div class="card-text">
-    <h5 className='fw-bold'>Plant Community Events</h5>
-      <p>Gatherings celebrating plant enthusiasts and greenery</p>
+    <div className="card-text">
+    <h5 className='fw-bold'>Sağlıklı bitkiler</h5>
+      <p>Bitki sağlığına ve ürün kalitesine özen.</p>
     </div>
   </div>
-  <div class="card-right border" >
-    <div class="card-image">
-      <img src='https://media.istockphoto.com/id/1148009613/photo/environmental-beautification-volunteers-plant-flowers-plants-at-local-park-in-spring.jpg?s=612x612&w=0&k=20&c=e2ocKwtW5sEi6y5M5dlbd2HBtpaTrZpgnFJM5r-pbh4='/>
+  <div className="card-left border" >
+    <div className="card-image">
+    <img src='https://www.shutterstock.com/image-photo/courier-delivering-gift-box-floral-260nw-650680966.jpg' alt="" loading="lazy" onError={gorselYedegi}/>
     </div>
-    <div class="card-text">
-    <h5 className='fw-bold'>Transparent Sourcing</h5>
-      <p>Honesty in product ingredient or material origins</p>
+    <div className="card-text">
+    <h5 className='fw-bold'>Hediye seçenekleri</h5>
+      <p>Özel günlere uygun hediye ve paketleme seçenekleri.</p>
+    </div>
+  </div>
+  <div className="card-bottom border" >
+    <div className="card-image">
+      <img src='https://media.istockphoto.com/id/1364679535/photo/man-teaching-children-about-plants-in-community-garden.jpg?s=612x612&w=0&k=20&c=bV8c4vx4-zYc_kW9PxE94IJ9dA_vT9zP3BmvgKABtyk=' alt="" loading="lazy" onError={gorselYedegi}/>
+    </div>
+    <div className="card-text">
+    <h5 className='fw-bold'>Bitkisever buluşmaları</h5>
+      <p>Bitkiseverleri bir araya getiren etkinlikler.</p>
+    </div>
+  </div>
+  <div className="card-right border" >
+    <div className="card-image">
+      <img src='https://media.istockphoto.com/id/1148009613/photo/environmental-beautification-volunteers-plant-flowers-plants-at-local-park-in-spring.jpg?s=612x612&w=0&k=20&c=e2ocKwtW5sEi6y5M5dlbd2HBtpaTrZpgnFJM5r-pbh4=' alt="" loading="lazy" onError={gorselYedegi}/>
+    </div>
+    <div className="card-text">
+    <h5 className='fw-bold'>Şeffaf tedarik</h5>
+      <p>Ürünlerin kökeni ve kullanılan malzemeler hakkında açık bilgi.</p>
     </div>
   </div>
 

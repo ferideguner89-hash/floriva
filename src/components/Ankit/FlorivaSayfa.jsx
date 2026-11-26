@@ -27,8 +27,8 @@ export default function FlorivaSayfa({ baslik, aciklama, gorsel, alt, children }
 export function BilgiKartlari({ kartlar }) {
   return (
     <div className="row row-cols-1 row-cols-md-2 g-3">
-      {kartlar.map(({ id, baslik, metin, ikon }) => (
-        <div className="col" key={baslik}>
+      {kartlar.map(({ id, baslik, metin, ikon }, index) => (
+        <div className="col" key={id ?? index}>
           <article id={id} className="floriva-panel h-100">
             <i className={`${ikon} floriva-sayfa__ikon`} aria-hidden="true" />
             <h2 className="h5 mt-3">{baslik}</h2>

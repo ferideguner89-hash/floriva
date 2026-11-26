@@ -2,21 +2,20 @@ import "./App.css";
 import Navbar from "./components/Ankit/Navbar";
 import Footer from "./components/Ankit/Footer";
 
-import { useEffect } from "react";
+import { useMatch } from "react-router-dom";
 import AllRoutes from "./Routes/AllRoutes";
 
 
 function App() {
-  // useEffect(()=>{
-  //   AOS.init({duration:2000})
-  //   },[])
+  const yonetim = useMatch("/admin");
+  const urunDuzenleme = useMatch("/adminEditProduct/:id");
+  const ziyaretci = !yonetim && !urunDuzenleme;
 
   return (
     <div className="App text-center text-lg-start">
-      <Navbar />
+      <Navbar gizli={!ziyaretci} />
       <AllRoutes />
-      {/* <Faq/>   */}
-      <Footer />
+      {ziyaretci && <Footer />}
     </div>
   );
 }

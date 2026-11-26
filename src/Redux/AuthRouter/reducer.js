@@ -1,26 +1,16 @@
-import {LoginFail, LoginSuccess,LogoutUpdate} from "./actionTypes"
+import { LoginSuccess, LogoutUpdate } from "./actionTypes";
 
-const initialState = {
-    isLoading:false,
-    isError:false,
-    isAuth:false,
-    Users:[],
-    loginUser:{},
-    adminAuth:false,
-    token:""
+export function authState(account = null) {
+  return { isAuth: account !== null, loginUser: account ?? {} };
 }
 
-export const reducer = (state=initialState,{type,payload})=>{
-    console.log(type,"reducer")
-    switch(type){
+export function reducer(state = authState(), { type, payload }) {
+  switch (type) {
     case LoginSuccess:
-        return{...state,token:payload.token,loginUser:payload.user,isAuth:true}
-
-    case LoginFail:
-        return{...state,isError:true}
-
+      return authState(payload);
     case LogoutUpdate:
-        return {...state,isAuth:false,token:"",loginUser:{}}
-        default: return state
-    }
+      return authState();
+    default:
+      return state;
+  }
 }

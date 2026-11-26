@@ -1,0 +1,133 @@
+.floriva-duyuru-listesi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding-inline: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .floriva-duyuru-listesi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-inline: 0;
+  }
+}
+
+@media (min-width: 992px) {
+  .floriva-duyuru-listesi {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.floriva-duyuru-karti {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--first-color) 25%, transparent);
+  border-radius: 18px;
+  background: var(--container-color);
+  color: var(--text-color);
+  font: inherit;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 7%);
+}
+
+.floriva-duyuru-karti:hover {
+  border-color: var(--first-color);
+}
+
+.floriva-duyuru-karti:focus-visible,
+.floriva-duyuru-modal__kapat:focus-visible {
+  outline: 2px solid var(--title-color);
+  outline-offset: 3px;
+}
+
+.floriva-duyuru-karti__gorsel {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--first-color-lighten);
+  color: var(--first-color);
+  font-size: 1.5rem;
+}
+
+.floriva-duyuru-karti__gorsel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.floriva-duyuru-karti__metin {
+  display: grid;
+  min-width: 0;
+  gap: 0.35rem;
+  overflow-wrap: anywhere;
+}
+
+.floriva-duyuru-karti__metin strong {
+  color: var(--title-color);
+}
+
+.floriva-duyuru-karti time,
+.floriva-duyuru-modal time {
+  font-size: 0.875rem;
+  color: var(--text-color);
+}
+
+.floriva-duyuru-modal {
+  width: min(36rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 18px;
+  background: var(--container-color);
+  color: var(--text-color);
+}
+
+.floriva-duyuru-modal::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.floriva-duyuru-modal__icerik {
+  padding: clamp(1rem, 4vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.floriva-duyuru-modal__icerik h2 {
+  min-width: 0;
+}
+
+.floriva-duyuru-modal__icerik a {
+  color: var(--title-color);
+  text-decoration: underline;
+}
+
+.floriva-duyuru-modal__kapat {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--first-color-lighten);
+  color: var(--first-color);
+  font-size: 1.35rem;
+}
+
+.floriva-duyuru-modal__gorsel {
+  display: block;
+  width: 100%;
+  height: clamp(9rem, 30vh, 16rem);
+  margin-top: 1rem;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--first-color-lighten);
+}

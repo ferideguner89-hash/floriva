@@ -1,7 +1,6 @@
 import React from 'react'
 
 import styled from '@emotion/styled'
-import {FaCartPlus} from 'react-icons/fa'
 import { BiUserCircle } from 'react-icons/bi'
 
 export default function ReviewCard({title,message}) {
