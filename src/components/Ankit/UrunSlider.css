@@ -1,0 +1,40 @@
+.floriva-slider__card {
+  background: var(--container-color);
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.floriva-slider__media {
+  background: var(--first-color-lighten);
+}
+
+.floriva-slider__image {
+  display: block;
+  width: 100%;
+  height: clamp(15rem, 35vw, 23rem);
+  object-fit: contain;
+}
+
+.floriva-slider__content {
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.floriva-slider__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.floriva-slider__controls .button {
+  padding: 0.65rem 0.85rem;
+  border: 0;
+}
+
+.floriva-slider .button:focus-visible {
+  outline: 2px solid var(--title-color);
+  outline-offset: 3px;
+}
