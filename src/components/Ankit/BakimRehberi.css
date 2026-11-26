@@ -1,0 +1,71 @@
+.floriva-bakim__giris,
+.floriva-bakim__kart,
+.floriva-bakim__ipuclari {
+  background: var(--container-color);
+  color: var(--text-color);
+  border: 1px solid var(--first-color-light);
+  border-radius: 18px;
+}
+
+.floriva-bakim__giris {
+  overflow: hidden;
+}
+
+.floriva-bakim__giris-metni {
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
+
+.floriva-bakim__giris h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.floriva-bakim__gorsel {
+  display: block;
+  width: 100%;
+  height: clamp(13rem, 28vw, 22rem);
+  padding: 1rem;
+  background: var(--first-color-lighten);
+  object-fit: contain;
+}
+
+.floriva-bakim__kart,
+.floriva-bakim__ipuclari {
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.floriva-bakim__ikon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--first-color-lighten);
+  color: var(--first-color);
+}
+
+.floriva-bakim__ipuclari {
+  list-style: disc;
+}
+
+.floriva-bakim__ipuclari li + li {
+  margin-top: 0.65rem;
+}
+
+.floriva-bakim__kart dt {
+  color: var(--title-color);
+}
+
+.floriva-bakim__kart dd:last-child {
+  margin-bottom: 0;
+}
+
+.floriva-bakim__tablo {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text-color);
+  --bs-table-border-color: var(--first-color-light);
+}
+
+.floriva-bakim__tablo th {
+  color: var(--title-color);
+}

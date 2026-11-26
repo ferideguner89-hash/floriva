@@ -1,0 +1,13 @@
+.floriva-agac {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 50% 36%, #fcfaf1, #dce9d9 78%);
+}
+
+.floriva-agac__gorsel {
+  display: block;
+  width: min(100%, 20rem);
+  height: auto;
+}
