@@ -1,58 +1,164 @@
-# Gardanium - Your Online Plant Paradise
+<p align="center">
+  <img src="./public/floriva-icon-192.png" width="88" height="88" alt="Floriva yaprak logosu">
+</p>
 
-Welcome to Gardanium, your ultimate destination for greenery enthusiasts! Whether you're an experienced plant parent or just starting your journey, Gardanium offers a seamless online platform to explore, shop, and manage your plant inventory.
+<h1 align="center">Floriva</h1>
 
-## Table of Contents
-1. [Getting Started](#getting-started)
-   - [Installation](#installation)
-   - [Usage](#usage)
-2. [Features](#features)
-   - [Login and Signup](#login-and-signup)
-   - [Product Page](#product-page)
-   - [Sort, Filter, and Pagination](#sort-filter-and-pagination)
-   - [Single Product Page](#single-product-page)
-   - [Cart Page](#cart-page)
-   - [Payment Page](#payment-page)
-   - [Admin Page](#admin-page)
-3. [Admin Panel](#admin-panel)
-   - [CRUD Operations](#crud-operations)
-   - [Charts Integration](#charts-integration)
+<p align="center">Çiçek ve bitki kataloğu, bakım rehberleri ve demo yönetim paneli.</p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/React-3E6553?style=flat-square" alt="React">
+  <img src="https://img.shields.io/badge/Redux-3E6553?style=flat-square" alt="Redux">
+  <img src="https://img.shields.io/badge/Bootstrap-3E6553?style=flat-square" alt="Bootstrap">
+  <img src="https://img.shields.io/badge/Chart.js-3E6553?style=flat-square" alt="Chart.js">
+</p>
 
+## İçindekiler
 
-## Features
+- [Proje Hakkında](#proje-hakkında)
+- [Ziyaretçi Özellikleri](#ziyaretçi-özellikleri)
+- [Yönetim Paneli](#yönetim-paneli)
+- [Proje Ekran Görüntüleri](#proje-ekran-görüntüleri)
+- [Temel Teknolojiler](#temel-teknolojiler)
+- [Sistem Mimarisi ve İş Akışı](#sistem-mimarisi)
+- [Kurulum ve Çalıştırma](#kurulum-ve-çalıştırma)
+- [Kaynak Şablon ve Kullanım İzinleri](#kaynak-sablon)
+- [Tasarım ve Geliştirme](#tasarım-ve-geliştirme)
 
-### Login and Signup
-Securely log in or create a new account to embark on your plant shopping journey. Your personal information is protected.
+## Proje Hakkında
 
-### Product Page
-Explore our diverse plant collection. Each product is beautifully showcased with detailed descriptions and captivating images.
+Floriva, Kocaeli Üniversitesi Teknoloji Fakültesi Bilişim Sistemleri Mühendisliği Bölümünde 2026–2027 güz dönemi TBL303 Web Tasarımı dersi kapsamında geliştirilen, farklı ekran boyutlarına uyumlu bir web uygulamasıdır.
 
-### Sort, Filter, and Pagination
-Effortlessly find the plants you love with our sorting and filtering options. Navigate through multiple pages of plant goodness with our convenient pagination system.
+Ziyaretçiler çiçek ve bitkileri inceleyebilir, bakım rehberlerine ulaşabilir ve demo sipariş oluşturabilir. Yöneticiler ürün ve stok bilgilerini, duyuruları ve kurumsal sayfaları aynı uygulamadan düzenleyebilir.
 
-### Single Product Page
-Get up close and personal with your favorite plants. Explore detailed information, reviews, and add them to your cart with a click.
+Proje eğitim amaçlıdır. Demo sipariş ve destek önizlemesi tarayıcıda çalışır. Gerçek ödeme veya bağış işlemi yapılmaz.
 
-### Cart Page
-Review and manage the plants in your cart before proceeding to checkout. Add or remove items seamlessly.
+## Ziyaretçi Özellikleri
 
-### Payment Page
-Complete your purchase securely with our streamlined payment process. Choose from various payment methods for a hassle-free transaction.
+### Ürün ve Alışveriş
 
-### Admin Page
-Efficiently manage your plant empire with our powerful admin panel.
+- Otomatik geçişli ürün vitrini, filtrelenebilir katalog ve ürün detayları
+- Demo müşteri hesabı, sepet, sipariş onayı ve sipariş geçmişi
 
-## Admin Panel
+### Kurumsal İçerikler
 
-### CRUD Operations
-- **Create:** Add new plants to your inventory with ease.
-- **Read:** View and analyze stock levels, sales figures, and customer data.
-- **Update:** Modify product details or update stock quantities in real-time.
-- **Delete:** Remove items from your inventory seamlessly.
+- Hakkımızda, Misyon-Vizyon, Birimlerimiz ve Sayılarla Floriva
+- Duyurular, harita ve iletişim formu
+- Bağış ağacı ve destek önizlemesi
 
-### Charts Integration
-Stay informed with our integrated chart system. Monitor stock levels and sales figures with interactive charts directly from the admin panel.
+### Bitki Bakımı
 
+- Sulama, ışık ihtiyacı ve mevsimsel bakım rehberleri
 
-Happy planting! 🌿
+## Yönetim Paneli
+
+| Bölüm | İşlev |
+| --- | --- |
+| Genel Bakış | Stok ve sipariş özetlerini kart ve grafiklerle gösterir. |
+| Ürün Yönetimi | Ürünleri listeler, ekler, düzenler ve stok bilgilerini günceller. |
+| Duyuru Yönetimi | Duyuru ekleme, düzenleme, silme ve PDF, Word veya görsel ekleme işlemlerini sağlar. |
+| İçerik Yönetimi | Kurumsal sayfaların metin ve görsellerini düzenler. |
+| Sipariş Yönetimi | Demo siparişleri listeler ve durumlarını günceller. |
+
+## Proje Ekran Görüntüleri
+
+Depoda yayımlanmış ekran görüntüsü bulunmuyor.
+
+### Ana Sayfa
+
+Otomatik geçişli ürün vitrini ve güncel duyurular.
+
+### Ürün Kataloğu
+
+Kategori filtreleri, fiyat sıralaması ve ürün detaylarına geçiş.
+
+### Yönetim Paneli
+
+Stok ve sipariş özetleriyle beş bölümlü yönetim menüsü.
+
+### Mobil Görünüm
+
+Dar ekranlarda açılır gezinme menüsü ve ekrana uyum sağlayan ürün kartları.
+
+## Temel Teknolojiler
+
+| Teknoloji | Projedeki görevi |
+| --- | --- |
+| React ve React Router | Arayüz bileşenleri, sayfa gezinmesi ve yönetim rotalarının korunması |
+| Redux | Katalog, içerik, sepet ve demo oturum durumunun yönetimi |
+| Bootstrap ve Material UI | Ekrana uyumlu düzen ve arayüz bileşenleri |
+| Chart.js | Stok ve sipariş verilerinin görselleştirilmesi |
+| LocalStorage, IndexedDB ve SessionStorage | Tarayıcıda ticaret verileri, içerik ve demo oturumu için depolama |
+
+<a name="sistem-mimarisi"></a>
+
+## Sistem Mimarisi ve İş Akışı
+
+### Sistem mimarisi
+
+```mermaid
+flowchart TD
+    Arayuz["React · ziyaretçi ve yönetim ekranları"] <--> Durum["Redux"]
+    Durum <--> Ticaret["LocalStorage · katalog, sepet, sipariş"]
+    Durum <--> Icerik["IndexedDB · duyurular ve kurumsal içerik"]
+    Durum <--> Oturum["SessionStorage · demo oturumu"]
+
+    classDef default fill:#eaf3ec,stroke:#528663,color:#223b2e
+    classDef vurgu fill:#3e6553,stroke:#3e6553,color:#ffffff
+    class Durum vurgu
+```
+
+### Kullanıcı ve yönetici iş akışı
+
+```mermaid
+flowchart TD
+    Katalog["Katalog ve ürün detayı"] --> Sepet["Sepet"]
+    Sepet -->|Demo müşteri oturumuyla| Onay["Sipariş onayı"]
+    Onay -->|Stok yeterliyse| Kayit["Sipariş kaydı ve stok güncelleme"]
+    Giris["Demo yönetici girişi"] -->|Yönetici rolüyle| Panel["Yönetim paneli"]
+    Panel --> Islem["Bölüm seç ve işlemi yap"]
+
+    classDef default fill:#eaf3ec,stroke:#528663,color:#223b2e
+    classDef vurgu fill:#3e6553,stroke:#3e6553,color:#ffffff
+    class Kayit,Panel vurgu
+```
+
+## Kurulum ve Çalıştırma
+
+Depoyu indirin, bağımlılıkları yükleyin ve uygulamayı başlatın.
+
+```bash
+git clone https://github.com/ferideguner89-hash/floriva.git
+cd floriva
+npm install
+npm start
+```
+
+Testleri çalıştırın.
+
+```bash
+npm test -- --watchAll=false
+```
+
+Üretim derlemesini oluşturun.
+
+```bash
+npm run build
+```
+
+<a name="kaynak-sablon"></a>
+
+## Kaynak Şablon ve Kullanım İzinleri
+
+Floriva’nın başlangıç altyapısında Ankit Kumar’ın Gardenium projesi kullanılmıştır. Görsel tasarım, Bedimcode’un Responsive Plants Website şablonuyla ortak bileşenler içerir.
+
+- [Gardenium — Ankit Kumar](https://github.com/ankitsimari/Gardenium)
+- [Responsive Plants Website — Bedimcode](https://github.com/bedimcode/responsive-plants-website)
+
+Kaynak şablonun ve bazı görsel varlıkların yeniden dağıtım izinleri henüz doğrulanmamıştır.
+
+## Tasarım ve Geliştirme
+
+**Feride Güner**
+
+Kocaeli Üniversitesi · Bilişim Sistemleri Mühendisliği · TBL303 Web Tasarımı
