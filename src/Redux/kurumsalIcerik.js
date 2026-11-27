@@ -1,5 +1,5 @@
 import { icerikDeposu } from "./duyuruDeposu";
-import { kurumsalVarsayilanlar } from "../components/Ankit/kurumsalVarsayilanlar";
+import { kurumsalVarsayilanlar } from "../components/Floriva/kurumsalVarsayilanlar";
 
 const anahtar = "kurumsal-sayfalar";
 const guncellendi = "kurumsalIcerik/guncellendi";

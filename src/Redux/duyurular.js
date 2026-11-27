@@ -1,4 +1,4 @@
-import { duyurular } from "../components/Ankit/Duyurular/duyuruVerileri";
+import { duyurular } from "../components/Floriva/Duyurular/duyuruVerileri";
 import { duyuruDeposu } from "./duyuruDeposu";
 
 const guncellendi = "duyurular/guncellendi";

@@ -1,7 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
-import axios from "axios";
 import Swal from "sweetalert2";
 import App from "./App";
 import { createFlorivaStore } from "./Redux/Store";
@@ -12,9 +11,8 @@ import { demoSiparisOlustur, demoSiparisDurumuDegistir, sepetImzasi } from "./Re
 import { ticaretStorageKey } from "./Redux/ticaretKaydi";
 import { siparisIstatistikleri } from "./Redux/siparisIstatistikleri";
 import { duyuruDeposu, icerikDeposu } from "./Redux/duyuruDeposu";
-import { florivaIletisim } from "./components/Ankit/florivaIletisim";
+import { florivaIletisim } from "./components/Floriva/florivaIletisim";
 
-jest.mock("axios", () => ({ get: jest.fn(), post: jest.fn() }));
 jest.mock("sweetalert2", () => ({ fire: jest.fn() }));
 // jsdom cannot draw the admin Chart.js canvases. Test their data separately.
 jest.mock("react-chartjs-2", () => ({ Bar: () => null, Line: () => null, Pie: () => null, PolarArea: () => null, Radar: () => null }));
@@ -401,23 +399,14 @@ test("mobil seçiciler aynı filtre mantığını kullanır", () => {
   expect(gorunenFiyatlar(container)).toEqual([199, 219, 249, 299, 349, 379]);
 });
 
-test("eski fiyat doğrulanmış bir TL tutarıymış gibi gösterilmez", async () => {
-  axios.get.mockResolvedValueOnce({
-    data: { plants: [], totalPages: 2 },
-  }).mockResolvedValueOnce({
-    data: { plants: [{ _id: "eski-aloe", title: "Aloe Vera Plant", price: 6.99 }], totalPages: 2 },
-  });
-  florivaAc("/signlePage/eski-aloe");
-  expect(await screen.findByRole("heading", { name: "Aloe Vera" })).toBeInTheDocument();
-  expect(screen.getByText(/doğrulanabilir bir TL fiyatı/)).toBeInTheDocument();
-  expect(screen.queryByText("6,99 TL")).not.toBeInTheDocument();
+test("eski ürün rotası eşleşen yerel ürünün detayını açar", () => {
+  florivaAc("/signlePage/askin-atesi");
+  expect(screen.getByRole("heading", { name: "Aşkın Ateşi" })).toBeInTheDocument();
+  expect(screen.getByText("799 TL")).toBeInTheDocument();
 });
 
-test("eski API hatasında demo kataloğa dönülebilir", async () => {
-  axios.get.mockRejectedValueOnce(new Error("API yok"));
-  florivaAc("/signlePage/erisim-yok");
-  expect(await screen.findByRole("heading", { name: "Eski kataloğa ulaşılamıyor" })).toBeInTheDocument();
-  fireEvent.click(screen.getByRole("link", { name: "Ürün Kataloğuna Git" }));
+test("eski kimlik yerel katalogda bulunamazsa ziyaretçi kataloğa yönlendirilir", () => {
+  florivaAc("/signlePage/eski-aloe");
   expect(screen.getByText(/Gösterilen fiyatlar örnektir/)).toBeInTheDocument();
 });
 
@@ -448,7 +437,6 @@ test("yanlış şifre yönetici oturumu açmaz ve Türkçe hata gösterir", asyn
 test("yönetici girişi, yenileme ve panelden çıkış çalışır", async () => {
   const admin = demoAccounts.find(({ role }) => role === "admin");
   window.localStorage.setItem("token", "eski-demo-token");
-  axios.get.mockResolvedValue({ data: { plants: [] } });
   const giris = florivaAc("/admin");
   demoGiris(admin.email, admin.password);
   expect(await screen.findByText("Toplam Sipariş")).toBeInTheDocument();

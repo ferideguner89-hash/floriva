@@ -3,10 +3,10 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link, useSearchParams } from "react-router-dom";
 import { misafirSepetiniAktar, sepetKayitlari, sepetOzeti } from "../../Redux/sepet";
 import { demoSiparisOlustur, demoTeslimatlar, sepetImzasi } from "../../Redux/siparis";
-import { katalogUrunleri } from "../Ankit/demoKatalog";
-import { tlFiyati } from "../Ankit/urunSunumu";
+import { katalogUrunleri } from "../Floriva/demoKatalog";
+import { tlFiyati } from "../Floriva/urunSunumu";
 
-export default function Payment() {
+export default function SiparisOzeti() {
   const kayitlar = useSelector(sepetKayitlari);
   const urunler = useSelector(katalogUrunleri);
   const { isAuth, loginUser } = useSelector((state) => state.AuthReducer);

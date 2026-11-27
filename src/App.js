@@ -1,6 +1,6 @@
 import "./App.css";
-import Navbar from "./components/Ankit/Navbar";
-import Footer from "./components/Ankit/Footer";
+import Navbar from "./components/Floriva/Navbar";
+import Footer from "./components/Floriva/Footer";
 
 import { useMatch } from "react-router-dom";
 import AllRoutes from "./Routes/AllRoutes";

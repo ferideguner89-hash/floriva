@@ -1,5 +1,4 @@
 import { applyMiddleware, combineReducers, legacy_createStore } from "redux";
-import { reducer as PlantReducer} from "./ProductRoute/Reducer";
 import { authState, reducer as AuthReducer } from "./AuthRouter/reducer";
 import { readDemoSession } from "./AuthRouter/demoSession";
 import { katalogReducer as KatalogReducer, katalogStorageKey, kataloguOku, kataloguYenile } from "./katalog";
@@ -10,7 +9,7 @@ import thunk from "redux-thunk";
 import { duyuruReducer as DuyuruReducer, duyurulariYukle } from "./duyurular";
 import { kurumsalReducer as KurumsalReducer, kurumsalIcerigiYukle } from "./kurumsalIcerik";
 
-const rootRouter = combineReducers({PlantReducer,AuthReducer,KatalogReducer,SepetReducer,SiparisReducer,DuyuruReducer,KurumsalReducer})
+const rootRouter = combineReducers({AuthReducer,KatalogReducer,SepetReducer,SiparisReducer,DuyuruReducer,KurumsalReducer})
 
 export function createFlorivaStore() {
   const store = legacy_createStore(

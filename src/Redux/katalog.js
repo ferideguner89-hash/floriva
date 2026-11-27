@@ -1,4 +1,4 @@
-import { baslangicKatalogu, urunGorseliniBagla } from "../components/Ankit/demoKatalog";
+import { baslangicKatalogu, urunGorseliniBagla } from "../components/Floriva/demoKatalog";
 import { ticaretAlaniOku, ticaretAlaniYaz, ticaretKaydedildi } from "./ticaretKaydi";
 
 export const katalogStorageKey = "floriva.katalog.v1";
