@@ -1,4 +1,4 @@
-import { LoginSuccess, LogoutUpdate } from "./actionTypes";
+import { demoOturumuDegisti } from "./actionTypes";
 import { clearDemoSession, demoAccount, saveDemoSession } from "./demoSession";
 
 export const loginDemo = (email, password) => (dispatch) => {
@@ -7,17 +7,17 @@ export const loginDemo = (email, password) => (dispatch) => {
 
   try {
     const profile = saveDemoSession(account);
-    dispatch({ type: LoginSuccess, payload: profile });
+    dispatch({ type: demoOturumuDegisti, payload: profile });
     return "";
   } catch {
     return "Oturum açılamadı. Tarayıcınızın site depolama ayarlarını kontrol edin.";
   }
 };
 
-export const logoutFunction = (dispatch) => {
+export const demoOturumunuKapat = () => (dispatch) => {
   try {
     clearDemoSession();
   } finally {
-    dispatch({ type: LogoutUpdate });
+    dispatch({ type: demoOturumuDegisti, payload: null });
   }
 };

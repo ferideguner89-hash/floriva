@@ -1,7 +1,7 @@
 import React from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { logoutFunction } from "../../Redux/AuthRouter/action";
+import { demoOturumunuKapat } from "../../Redux/AuthRouter/action";
 
 export default function Cikis() {
   const dispatch = useDispatch();
@@ -13,7 +13,7 @@ export default function Cikis() {
       className="ms-4 text-white btn"
       style={{ backgroundColor: "rgb(62,101,83)" }}
       onClick={() => {
-        dispatch(logoutFunction);
+        dispatch(demoOturumunuKapat());
         navigate("/", { replace: true });
       }}
     >

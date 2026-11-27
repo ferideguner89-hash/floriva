@@ -4,7 +4,7 @@ import Drawer from "@mui/material/Drawer";
 import Button from "@mui/material/Button";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
-import ListItemButton from "@mui/material/ListItemButton";
+import { etkinDemoHesabi } from "../../Redux/AuthRouter/reducer";
 import ListItemText from "@mui/material/ListItemText";
 import { useDispatch, useSelector } from 'react-redux';
 import Cikis from "./Cikis"
@@ -17,20 +17,29 @@ import "./KullaniciHesabi.css";
 
 export default function KullaniciHesabi({ profilePage = false }) {
   const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const drawerId = React.useId();
+  const menuDugmesi = React.useRef(null);
+  const odakKonumu = React.useRef(null);
   const profileRef = React.useRef(null);
-  const { hash } = useLocation();
+  const { key: konum } = useLocation();
   const dispatch = useDispatch();
 
-  const data = useSelector(state=>state.AuthReducer.loginUser);
+  const hesap = useSelector(etkinDemoHesabi);
+  const hesapId = hesap?.id;
+  const musteri = hesap?.role === "user";
+
+  React.useLayoutEffect(() => {
+    setDrawerOpen(false);
+  }, [konum, hesapId]);
   React.useEffect(() => {
-    if (profilePage && data.role === "user") dispatch(ticaretiYenile());
-  }, [profilePage, data.id, data.role, dispatch]);
+    if (profilePage && musteri) dispatch(ticaretiYenile());
+  }, [profilePage, hesapId, musteri, dispatch]);
 
   React.useLayoutEffect(() => {
     if (!profilePage) return;
     const profile = profileRef.current;
     const navbar = document.querySelector(".floriva-navbar");
-    if (!navbar) return;
+    if (!profile || !navbar) return;
     const toggle = navbar.querySelector(".navbar-toggler");
 
     function updateNavbarOffset() {
@@ -45,31 +54,26 @@ export default function KullaniciHesabi({ profilePage = false }) {
     return () => observer?.disconnect();
   }, [profilePage]);
 
-  const list = (
-    <Box
-      sx={{ width: 350, maxWidth: "100%" }}
-      role="presentation"
-    >
-      <List>
-        {[
-          <h5 className="m-0">
-            Ad: {data?.name}
-          </h5>,
-          <h5>E-posta: {data?.email} </h5>
-        
-        ].map((text, index) => (
-          <ListItem key={index} disablePadding>
-            <ListItemButton>
-              <ListItemText primary={text} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
+  if (!hesap) return null;
 
-      {!profilePage && data.role === "user" && (
-        <Link className="ms-4" to="/user#siparislerim" onClick={() => setDrawerOpen(false)}>Siparişlerim</Link>
+  const list = (
+    <Box sx={{ width: 350, maxWidth: "100%" }}>
+      <List aria-label="Hesap bilgileri">
+        <ListItem sx={{ px: 2, py: 1 }}>
+          <ListItemText primary={<h5 className="m-0">Ad: {hesap.name}</h5>} disableTypography />
+        </ListItem>
+        <ListItem sx={{ px: 2, py: 1 }}>
+          <ListItemText primary={<h5>E-posta: {hesap.email}</h5>} disableTypography />
+        </ListItem>
+      </List>
+      {!profilePage && musteri && (
+        <Link className="ms-4" to="/user#siparislerim" onClick={(event) => {
+          if (event.button === 0 && !event.metaKey && !event.altKey && !event.ctrlKey && !event.shiftKey) {
+            setDrawerOpen(false);
+          }
+        }}>Siparişlerim</Link>
       )}
-      <Cikis/>
+      <Cikis />
     </Box>
   );
   if (profilePage) {
@@ -77,7 +81,7 @@ export default function KullaniciHesabi({ profilePage = false }) {
       <main className="container floriva-hesap" ref={profileRef}>
         <h1 className="h3">Hesabım</h1>
         {list}
-        {data.role === "user" && <Siparislerim />}
+        {musteri && <Siparislerim />}
       </main>
     );
   }
@@ -85,17 +89,31 @@ export default function KullaniciHesabi({ profilePage = false }) {
   return (
     <div>
       <Button
+        ref={menuDugmesi}
         className="btn btn-2 fw-bold  mx-lg-0"
         aria-label="Hesap menüsü"
-        onClick={() => setDrawerOpen(true)}
+        aria-expanded={drawerOpen}
+        aria-controls={drawerOpen ? drawerId : undefined}
+        aria-haspopup="dialog"
+        onClick={() => {
+          odakKonumu.current = null;
+          setDrawerOpen(true);
+        }}
       >
         <BiUserCircle className="fs-2" style={{color:"rgb(62,101,83)"}}/>
       </Button>
       <Drawer
         anchor="right"
         open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
-        disableRestoreFocus={hash === "#siparislerim"}
+        onClose={() => {
+          odakKonumu.current = konum;
+          setDrawerOpen(false);
+        }}
+        SlideProps={{ onExited: () => {
+          if (odakKonumu.current === konum) menuDugmesi.current?.focus({ preventScroll: true });
+          odakKonumu.current = null;
+        } }}
+        PaperProps={{ id: drawerId, role: "dialog", "aria-modal": true, "aria-label": "Hesap menüsü" }}
       >
         {list}
       </Drawer>

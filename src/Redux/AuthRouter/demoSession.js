@@ -47,3 +47,7 @@ export function clearDemoSession() {
   clearLegacySession();
   window.sessionStorage.removeItem(demoSessionKey);
 }
+
+export function demoHesapYolu(hesap) {
+  return hesap.role === "admin" ? "/admin" : "/user";
+}

@@ -1,50 +1,57 @@
 import React from "react";
 import { useSelector } from "react-redux";
-import { AiOutlineEye } from "react-icons/ai";
 import { BsCartCheckFill, BsCashCoin } from "react-icons/bs";
-import { GoCodeReview } from "react-icons/go";
-import { FaUsers, FaBoxes } from "react-icons/fa";
-import LineChart from "../Chart/LineChart";
+import { FaBoxes, FaClock } from "react-icons/fa";
+import FlorivaGrafigi from "../Chart/FlorivaGrafigi";
 import DashCard from "../DashCard";
-import PolarChart from "../Chart/PolarChart";
 import { siparisKayitlari } from "../../../../Redux/siparis";
 import { siparisIstatistikleri } from "../../../../Redux/siparisIstatistikleri";
 import { katalogUrunleri } from "../../demoKatalog";
 import { tlFiyati } from "../../urunSunumu";
-import { yerelHesaplar } from "../../../../Redux/AuthRouter/demoSession";
+import { kategoriStokOzeti } from "./StokYonetimi";
 
-const colors = ["#FFCE54", "#FC6183", "teal", "blue", "#528663"];
-function grafik(veri, label) {
-  return {
-    labels: veri.map(({ ad }) => ad),
-    datasets: [{ label, data: veri.map(({ adet }) => adet), backgroundColor: colors, borderColor: "#6FCCCC", borderWidth: 2 }],
-  };
-}
+const kartRengi = "#3e6553";
+const grafikRenkleri = ["#3e6553", "#528663", "#7da88b", "#a7c6ae", "#d0dfd4"];
 
 export default function GenelBakis() {
   const urunler = useSelector(katalogUrunleri);
   const siparisler = useSelector(siparisKayitlari);
   const { siparisSayisi, bekleyen, toplam, durumlar, aylar } = siparisIstatistikleri(siparisler);
-  const stok = urunler.reduce((sum, urun) => sum + urun.stok, 0);
+  const toplamStok = urunler.reduce((sum, urun) => sum + urun.stok, 0);
+  const kategoriStoklari = kategoriStokOzeti(urunler);
 
   return (
     <section>
-      <h2>Genel Bakış</h2>
-      <p>Yerel sipariş kayıtları · Genel tutara iptal edilen siparişler dahil edilmez.</p>
-      <div className="mt-4 d-flex flex-wrap gap-3 ms-3 justify-content-center">
-        <DashCard text="Toplam Ürün" data={urunler.length} bg={colors[0]} comp={<AiOutlineEye className="fs-2 text-white" />} />
-        <DashCard text="Kayıtlı Hesap" data={yerelHesaplar.length} bg={colors[4]} comp={<FaUsers className="fs-2 text-white" />} />
-        <DashCard text="Toplam Sipariş" data={siparisSayisi} bg={colors[1]} comp={<BsCartCheckFill className="fs-2 text-white" />} />
-        <DashCard text="Bekleyen Sipariş" data={bekleyen} bg={colors[2]} comp={<GoCodeReview className="fs-2 text-white" />} />
-        <DashCard text="İptal Dışı Sipariş Tutarı" data={tlFiyati(toplam)} bg={colors[3]} comp={<BsCashCoin className="fs-2 text-white" />} />
-        <DashCard text="Toplam Stok Adedi" data={stok} bg={colors[2]} comp={<FaBoxes className="fs-2 text-white" />} />
+      <h1>Genel Bakış</h1>
+      <div className="my-4 d-flex flex-wrap gap-3 justify-content-center">
+        <DashCard text="Toplam Sipariş" data={siparisSayisi} bg={kartRengi} comp={<BsCartCheckFill className="fs-2 text-white" aria-hidden="true" />} />
+        <DashCard text="Bekleyen Sipariş" data={bekleyen} bg={kartRengi} comp={<FaClock className="fs-2 text-white" aria-hidden="true" />} />
+        <DashCard text="Sipariş Tutarı (İptal Hariç)" data={tlFiyati(toplam)} bg={kartRengi} comp={<BsCashCoin className="fs-2 text-white" aria-hidden="true" />} />
+        <DashCard text="Toplam Stok Adedi" data={toplamStok} bg={kartRengi} comp={<FaBoxes className="fs-2 text-white" aria-hidden="true" />} />
       </div>
-      {siparisSayisi > 0 ? (
-        <div className="row g-3 mt-3 justify-content-center">
-          <div className="col-md-4"><div className="shadow bg-white rounded p-4"><PolarChart chatData={grafik(durumlar, "Sipariş durumu")} /></div></div>
-          {aylar.length > 0 && <div className="col-md-7"><div className="shadow bg-white rounded p-4"><LineChart chatData={grafik(aylar, "Aylara göre sipariş")} /></div></div>}
+      <div className="row g-3">
+        <div className="col-md-6">
+          <section className="shadow rounded p-3 h-100">
+            <h2 className="h5">Kategoriye Göre Stok</h2>
+            <FlorivaGrafigi tur="cubuk" satirlar={kategoriStoklari} olcum="stok" baslik="Kategoriye göre stok adedi" renkler={grafikRenkleri} kenarRengi={kartRengi} />
+          </section>
         </div>
-      ) : <p className="mt-4">Henüz sipariş kaydı yok.</p>}
+        <div className="col-md-6">
+          <section className="shadow rounded p-3 h-100">
+            <h2 className="h5">Sipariş Durumları</h2>
+            {!siparisSayisi && <p>Henüz sipariş kaydı yok.</p>}
+            <FlorivaGrafigi tur="cubuk" satirlar={durumlar} baslik="Duruma göre sipariş sayısı" renkler={grafikRenkleri} kenarRengi={kartRengi} />
+          </section>
+        </div>
+        {aylar.length > 0 && (
+          <div className="col-12">
+            <section className="shadow rounded p-3">
+              <h2 className="h5">Aylık Sipariş Tutarı</h2>
+              <FlorivaGrafigi tur="cizgi" satirlar={aylar} olcum="tutar" baslik="Aylık sipariş tutarı (TL, iptal hariç)" renkler={[kartRengi]} kenarRengi={kartRengi} />
+            </section>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

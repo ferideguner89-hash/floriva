@@ -1,150 +1,81 @@
 import React, { useState } from 'react';
-import {
-    FaTh,
-    FaBars,
-    FaEdit,
-    FaUserAlt,
-    FaRegChartBar,
-    FaCommentAlt,
-    FaThList
-}from "react-icons/fa";
-import { useLocation, useNavigate } from 'react-router-dom';
-import {MdCampaign, MdCrisisAlert} from "react-icons/md"
-import {BiMessageAltAdd} from "react-icons/bi"
+import { FaBars, FaEdit, FaTh, FaThList } from "react-icons/fa";
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { MdCampaign } from "react-icons/md";
 import {TbLogout2} from "react-icons/tb"
 import styled from 'styled-components';
 import GenelBakis from './Pages/GenelBakis';
+import UrunYonetimi from './Pages/UrunYonetimi';
 import { useDispatch } from 'react-redux';
-import StokYonetimi from './Pages/StokYonetimi';
-import SatisIstatistikleri from './Pages/SatisIstatistikleri';
-import { AdminUrunEkle } from './Pages/AdminUrunEkle';
-import Yorumlar from './Pages/Yorumlar';
-import { UrunListesi } from './Pages/UrunListesi';
 import SiparisYonetimi from './Pages/SiparisYonetimi';
-import KullaniciYonetimi from './Pages/KullaniciYonetimi';
 import DuyuruYonetimi from './Pages/DuyuruYonetimi';
 import IcerikYonetimi from './Pages/IcerikYonetimi';
 import { BsClipboardCheck } from 'react-icons/bs';
-import { logoutFunction } from '../../../Redux/AuthRouter/action';
+import { demoOturumunuKapat } from '../../../Redux/AuthRouter/action';
 
 
-const YonetimPaneli = () => {
-    const { state } = useLocation();
-    const [filter,setFilter] = useState(state?.adminTab === "/AdminProductList" ? "/AdminProductList" : "/main")
-    const[isOpen ,setIsOpen] = useState(false);
-    const toggle = () => setIsOpen (!isOpen);
-    const navigate = useNavigate()
-    const menuItem=[
-        {
-            path:"/main",
-            name:"Genel Bakış",
-            icon:<FaTh/>
-        },
-        {
-            path:"/stocks",
-            name:"Stok Yönetimi",
-            icon:<FaRegChartBar/>
-        },
-        {
-            path:"/sales",
-            name:"Satış İstatistikleri",
-            icon:<MdCrisisAlert/>
-        },
-        {
-            path:"/AdminAbout",
-            name:"Kullanıcılar",
-            icon:<FaUserAlt/>
-        },
-        {
-            path:"/review",
-            name:"Yorumlar",
-            icon:<FaCommentAlt/>
-        },
-        {
-            path:"/AdminProduct",
-            name:"Ürün Ekle",
-            icon:<BiMessageAltAdd/>
-        },
-        {
-            path:"/AdminProductList",
-            name:"Ürün Listesi",
-            icon:<FaThList/>
-        },
-        {
-            path:"/AdminDuyurular",
-            name:"Duyuru Yönetimi",
-            icon:<MdCampaign/>
-        },
-        {
-            path:"/AdminIcerik",
-            name:"İçerik Yönetimi",
-            icon:<FaEdit/>
-        },
-        {
-            path:"/AdminOrders",
-            name:"Sipariş Yönetimi",
-            icon:<BsClipboardCheck/>
-        }
-    ]
+const bolumler = [
+    { id: "genel-bakis", ad: "Genel Bakış", Ikon: FaTh, Ekran: GenelBakis },
+    { id: "urunler", ad: "Ürün Yönetimi", Ikon: FaThList, Ekran: UrunYonetimi },
+    { id: "duyurular", ad: "Duyuru Yönetimi", Ikon: MdCampaign, Ekran: DuyuruYonetimi },
+    { id: "icerik", ad: "İçerik Yönetimi", Ikon: FaEdit, Ekran: IcerikYonetimi },
+    { id: "siparisler", ad: "Sipariş Yönetimi", Ikon: BsClipboardCheck, Ekran: SiparisYonetimi },
+];
 
-    const handleSet = (e)=>{
+export default function YonetimPaneli() {
+    const [parametreler, setParametreler] = useSearchParams();
+    const [isOpen, setIsOpen] = useState(false);
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+    const etkinBolum = bolumler.find(({ id }) => id === parametreler.get("bolum")) ?? bolumler[0];
+    const { Ekran } = etkinBolum;
 
-        setFilter(e)
+    function bolumuAc(id) {
+        if (id === etkinBolum.id) return;
+        const sonraki = new URLSearchParams(parametreler);
+        if (id === bolumler[0].id) sonraki.delete("bolum");
+        else sonraki.set("bolum", id);
+        sonraki.delete("islem");
+        sonraki.delete("urun");
+        setParametreler(sonraki);
     }
 
-    const dispatch = useDispatch()
-
-    const handleLogout = () => {
-        dispatch(logoutFunction);
+    function handleLogout() {
+        dispatch(demoOturumunuKapat());
         navigate("/", { replace: true });
-    };
+    }
 
-    const icerik = {
-        "/main": <GenelBakis />,
-        "/stocks": <StokYonetimi />,
-        "/sales": <SatisIstatistikleri />,
-        "/AdminAbout": <KullaniciYonetimi />,
-        "/AdminProduct": <AdminUrunEkle />,
-        "/review": <Yorumlar />,
-        "/AdminProductList": <UrunListesi />,
-        "/AdminOrders": <SiparisYonetimi />,
-        "/AdminDuyurular": <DuyuruYonetimi />,
-        "/AdminIcerik": <IcerikYonetimi />,
-    };
     return (
         <DIV data-expanded={isOpen}>
            <aside className="AdminSidebar">
                <div className="top_section">
                    {isOpen && <span className="logo">Yönetim</span>}
-                   <button type="button" className="link bars" onClick={toggle} aria-label="Yönetim menüsü"
+                   <button type="button" className="link bars" onClick={() => setIsOpen((acik) => !acik)} aria-label="Yönetim menüsü"
                      aria-expanded={isOpen} aria-controls="admin-menu">
                        <FaBars aria-hidden="true" />
                    </button>
                </div>
                <nav id="admin-menu" aria-label="Yönetim bölümleri">
                {
-                   menuItem.map((item)=>(
-                       <button type="button" key={item.path} className="link logout-link"
-                         aria-label={item.name} aria-pressed={filter === item.path} onClick={()=>handleSet(item.path)}>
+                   bolumler.map(({ id, ad, Ikon }) => (
+                       <button type="button" key={id} className="link logout-link"
+                         aria-label={ad} aria-pressed={etkinBolum.id === id} onClick={() => bolumuAc(id)}>
                         
-                           <span className="icon" aria-hidden="true">{item.icon}</span>
-                           {isOpen && <span className="link_text">{item.name}</span>}
+                           <span className="icon" aria-hidden="true"><Ikon /></span>
+                           {isOpen && <span className="link_text">{ad}</span>}
                        </button>
                    ))
                }
+               </nav>
                <button type="button" className="link logout-link" onClick={handleLogout} aria-label="Çıkış Yap">
                    <span className="icon" aria-hidden="true"><TbLogout2/></span>
                    {isOpen && <span className="link_text">Çıkış Yap</span>}
                </button>
-
-               </nav>
            </aside>
-           <main>{icerik[filter]}</main>
+           <main><Ekran /></main>
         </DIV>
     );
-};
-
-export default YonetimPaneli;
+}
 
 
 const DIV=styled.div`

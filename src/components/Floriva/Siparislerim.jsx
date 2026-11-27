@@ -43,13 +43,13 @@ export default function Siparislerim() {
   const { isAuth, loginUser } = useSelector((state) => state.AuthReducer);
   const kayitlar = useSelector(siparisKayitlari);
   const siparisler = hesabaAitSiparisler(kayitlar, isAuth && loginUser.role === "user" ? loginUser.id : null);
-  const { hash } = useLocation();
+  const { hash, key } = useLocation();
   const baslik = useRef(null);
   useEffect(() => {
     if (hash !== "#siparislerim" || !baslik.current) return;
     baslik.current.scrollIntoView?.();
     baslik.current.focus({ preventScroll: true });
-  }, [hash]);
+  }, [hash, key]);
 
   return (
     <section id="siparislerim" className="floriva-hesap__siparisler">

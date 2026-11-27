@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { Provider } from "react-redux";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import App from "./App";
 import { createFlorivaStore } from "./Redux/Store";
@@ -12,10 +12,16 @@ import { ticaretStorageKey } from "./Redux/ticaretKaydi";
 import { siparisIstatistikleri } from "./Redux/siparisIstatistikleri";
 import { duyuruDeposu, icerikDeposu } from "./Redux/duyuruDeposu";
 import { florivaIletisim } from "./components/Floriva/florivaIletisim";
+import FlorivaGrafigi from "./components/Floriva/AdminPage/Chart/FlorivaGrafigi";
 
 jest.mock("sweetalert2", () => ({ fire: jest.fn() }));
 // jsdom cannot draw the admin Chart.js canvases. Test their data separately.
-jest.mock("react-chartjs-2", () => ({ Bar: () => null, Line: () => null, Pie: () => null, PolarArea: () => null, Radar: () => null }));
+jest.mock("react-chartjs-2", () => {
+  const grafik = (tur) => ({ data, ...props }) => (
+    <div {...props} data-tur={tur} data-seri={JSON.stringify(data)} />
+  );
+  return { Bar: grafik("bar"), Line: grafik("line"), Pie: grafik("pie"), PolarArea: grafik("polar"), Radar: grafik("radar") };
+});
 jest.mock("./Redux/duyuruDeposu", () => ({ duyuruDeposu: jest.fn(), icerikDeposu: jest.fn() }));
 
 beforeEach(() => {
@@ -38,15 +44,91 @@ beforeEach(() => {
 
 afterEach(() => jest.restoreAllMocks());
 
-function florivaAc(adres) {
+function florivaAc(adres, ekIcerik) {
   return render(
     <Provider store={createFlorivaStore()}>
       <MemoryRouter initialEntries={[adres]}>
         <App />
+        {ekIcerik}
       </MemoryRouter>
     </Provider>
   );
 }
+
+function TestGezinmesi() {
+  const navigate = useNavigate();
+  return <button onClick={() => navigate(-1)}>Önceki adres</button>;
+}
+
+test("ana yönetim menüsünde beş bölüm vardır ve geri gezinme ürün işlemini korur", () => {
+  adminOturumu();
+  florivaAc("/admin?bolum=urunler&islem=stok", <TestGezinmesi />);
+  const menu = within(screen.getByRole("navigation", { name: "Yönetim bölümleri" }));
+  const bolumler = ["Genel Bakış", "Ürün Yönetimi", "Duyuru Yönetimi", "İçerik Yönetimi", "Sipariş Yönetimi"];
+  expect(menu.getAllByRole("button")).toHaveLength(bolumler.length);
+  bolumler.forEach((name) => expect(menu.getByRole("button", { name })).toBeInTheDocument());
+  expect(screen.getByRole("img", { name: "Stok adedi" })).toHaveAttribute("data-tur", "bar");
+  expect(menu.getByRole("button", { name: "Ürün Yönetimi" })).toHaveAttribute("aria-pressed", "true");
+  fireEvent.click(menu.getByRole("button", { name: "Genel Bakış" }));
+  expect(screen.getAllByRole("img")).toHaveLength(2);
+  fireEvent.click(screen.getByRole("button", { name: "Önceki adres" }));
+  expect(screen.getByRole("link", { name: "Stok Yönetimi" })).toHaveAttribute("aria-current", "page");
+});
+
+test("ürün listesinde stok düzenlenir ve ürün yönetiminde güncel değer görünür", () => {
+  adminOturumu();
+  florivaAc("/admin?bolum=urunler");
+  fireEvent.click(screen.getByRole("link", { name: "Monstera ürününü düzenle" }));
+  expect(screen.getByRole("heading", { name: "Ürün Yönetimi" })).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Stok Adedi"), { target: { value: "41" } });
+  fireEvent.click(screen.getByRole("button", { name: "Kaydet" }));
+  expect(screen.getByRole("status")).toHaveTextContent("Ürün güncellendi.");
+  fireEvent.click(screen.getByRole("link", { name: "Ürün Listesine Dön" }));
+  const satir = screen.getByRole("row", { name: /Monstera/ });
+  expect(within(satir).getByRole("cell", { name: "41" })).toBeInTheDocument();
+});
+
+test("geçersiz yönetim bölümü genel bakışı açar", () => {
+  adminOturumu();
+  florivaAc("/admin?bolum=bilinmeyen");
+  expect(screen.getByRole("heading", { name: "Genel Bakış" })).toBeInTheDocument();
+});
+
+test("grafikler Floriva satırlarından doğru ölçümü ve grafik türünü kullanır", () => {
+  const satirlar = [{ ad: "Kasım", adet: 2, tutar: 520 }, { ad: "Aralık", adet: 0, tutar: 0 }];
+  const turler = { cubuk: "bar", cizgi: "line", pasta: "pie", kutupsal: "polar", radar: "radar" };
+  render(Object.keys(turler).map((tur) => (
+    <FlorivaGrafigi key={tur} tur={tur} satirlar={satirlar} olcum="tutar" baslik={tur} renkler={["green"]} />
+  )));
+
+  for (const [tur, beklenen] of Object.entries(turler)) {
+    const grafik = screen.getByRole("img", { name: tur });
+    expect(grafik).toHaveAttribute("data-tur", beklenen);
+    expect(JSON.parse(grafik.getAttribute("data-seri"))).toMatchObject({
+      labels: ["Kasım", "Aralık"], datasets: [{ data: [520, 0], backgroundColor: ["green"] }],
+    });
+  }
+});
+
+test("demo oturumundaki hesap ve rol eşleşmezse yönetim ekranı açılmaz", () => {
+  window.sessionStorage.setItem(demoSessionKey, JSON.stringify({ id: "demo-user", role: "admin" }));
+  florivaAc("/admin?bolum=urunler&islem=stok");
+  expect(screen.getByRole("heading", { name: "Giriş Yap" })).toBeInTheDocument();
+  expect(screen.queryByRole("heading", { name: "Stok Yönetimi" })).not.toBeInTheDocument();
+});
+
+test("hesap menüsü sipariş sayfasında Escape ile kapanır ve odağı açan düğmeye döndürür", async () => {
+  window.sessionStorage.setItem(demoSessionKey, JSON.stringify({ id: "demo-user", role: "user" }));
+  florivaAc("/user#siparislerim");
+  const dugme = screen.getByRole("button", { name: "Hesap menüsü" });
+  act(() => dugme.focus());
+  fireEvent.click(dugme);
+  const panel = screen.getByRole("dialog", { name: "Hesap menüsü" });
+  expect(dugme).toHaveAttribute("aria-expanded", "true");
+  fireEvent.keyDown(panel, { key: "Escape" });
+  await waitFor(() => expect(panel).not.toBeInTheDocument());
+  expect(dugme).toHaveFocus();
+});
 
 test("mobil menü Escape ve rota değişiminde kapanır", () => {
   florivaAc("/");
@@ -485,7 +567,8 @@ function adminOturumu() {
 test("yeni ürün doğrulanır, kaydedilir ve ziyaretçi kataloğunda kendi detayını açar", () => {
   adminOturumu();
   const panel = florivaAc("/admin");
-  fireEvent.click(screen.getByRole("button", { name: "Ürün Ekle" }));
+  fireEvent.click(screen.getByRole("button", { name: "Ürün Yönetimi" }));
+  fireEvent.click(screen.getByRole("link", { name: "Ürün Ekle" }));
   fireEvent.click(screen.getByRole("button", { name: "Ürünü Kaydet" }));
   expect(screen.getByRole("alert")).toHaveTextContent("zorunludur");
 
@@ -529,6 +612,7 @@ test("yeni ürün doğrulanır, kaydedilir ve ziyaretçi kataloğunda kendi deta
 test("doğrudan düzenleme adresi açılır ve yeni fiyat yenilemede korunur", () => {
   adminOturumu();
   const form = florivaAc("/adminEditProduct/askin-atesi");
+  expect(screen.getByRole("heading", { name: "Ürün Yönetimi" })).toBeInTheDocument();
   expect(screen.getByLabelText("Ürün Adı")).toHaveValue("Aşkın Ateşi");
   fireEvent.change(screen.getByLabelText("Fiyat (TL)"), { target: { value: "825" } });
   fireEvent.click(screen.getByRole("button", { name: "Kaydet" }));
@@ -546,7 +630,7 @@ test("doğrudan düzenleme adresi açılır ve yeni fiyat yenilemede korunur", (
 test("yayın durumu ve silme onayı ziyaretçi görünümünü günceller", async () => {
   adminOturumu();
   const panel = florivaAc("/admin");
-  fireEvent.click(screen.getByRole("button", { name: "Ürün Listesi" }));
+  fireEvent.click(screen.getByRole("button", { name: "Ürün Yönetimi" }));
   const satir = screen.getByRole("row", { name: /Beyaz Orkide/ });
   Swal.fire.mockResolvedValueOnce({ isConfirmed: false });
   fireEvent.click(within(satir).getByRole("button", { name: "Beyaz Orkide ürününü sil" }));
@@ -807,22 +891,16 @@ test("hesabı eşleşmeyen siparişler kullanıcıya atanmaz ve yönetimde bildi
 
   adminOturumu();
   florivaAc("/admin");
-  expect(screen.getByText("Kayıtlı Hesap").parentElement).toHaveTextContent("2");
   expect(screen.getByText("Toplam Sipariş").parentElement).toHaveTextContent("3");
   expect(screen.getByText("Toplam Stok Adedi").parentElement).toHaveTextContent("127");
-  fireEvent.click(screen.getByRole("button", { name: "Kullanıcılar" }));
-  expect(screen.getByRole("status")).toHaveTextContent("2 kaydın hesabı doğrulanamadı");
-  const satir = screen.getByRole("row", { name: /Floriva Kullanıcısı/ });
-  expect(within(satir).getByRole("cell", { name: "1" })).toBeInTheDocument();
-  expect(within(satir).getByText("899 TL", { exact: true })).toBeInTheDocument();
-  expect(within(satir).getByText("Siparişleri İncele")).toBeInTheDocument();
+  expect(screen.getAllByRole("img")).toHaveLength(3);
+  const satisGrafigi = screen.getByRole("img", { name: "Aylık sipariş tutarı (TL, iptal hariç)" });
+  expect(JSON.parse(satisGrafigi.getAttribute("data-seri")).datasets[0].data).toEqual([2697]);
 
   fireEvent.click(screen.getByRole("button", { name: "Sipariş Yönetimi" }));
+  expect(screen.getByRole("status")).toHaveTextContent("2 sipariş kayıtlı bir hesapla eşleşmiyor");
   expect(screen.getAllByText("Hesap eşleşmedi")).toHaveLength(2);
   expect(screen.getByRole("rowheader", { name: "ESKI-EKSIK" })).toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: "Satış İstatistikleri" }));
-  expect(screen.getByText("Aylık sipariş özeti")).toBeInTheDocument();
-  expect(screen.getByText("Monstera · 3 adet")).toBeInTheDocument();
 });
 
 test("sipariş ölçümleri gerçek kayıtları gruplayıp iptalleri tutar ve adetlerden çıkarır", () => {

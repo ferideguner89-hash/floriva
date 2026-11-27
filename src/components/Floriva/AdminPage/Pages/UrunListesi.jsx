@@ -8,6 +8,7 @@ import Swal from "sweetalert2";
 import { katalogKategorileri, katalogUrunleri } from "../../demoKatalog";
 import { tlFiyati } from "../../urunSunumu";
 import { kataloguGuncelle } from "../../../../Redux/katalog";
+import { urunDuzenlemeYolu } from "./AdminUrunDuzenle";
 
 export function UrunListesi() {
   const dispatch = useDispatch();
@@ -35,7 +36,7 @@ export function UrunListesi() {
 
   return (
     <section>
-      <h1>Ürün Listesi</h1>
+      <h2>Ürün Listesi</h2>
       {hata && <p role="alert">{hata}</p>}
       <DIV>
         <div className="outerDiv table-responsive">
@@ -56,7 +57,7 @@ export function UrunListesi() {
                   <td>{urun.yayinda ? "Yayında" : "Yayında değil"}</td>
                   <td>
                     <div className="d-flex flex-wrap justify-content-center gap-2">
-                      <Link className="editBtn d-inline-block" to={`/adminEditProduct/${urun.id}`} aria-label={`${urun.ad} ürününü düzenle`} title="Düzenle"><AiFillEdit className="my-1 fs-4" /></Link>
+                      <Link className="editBtn d-inline-block" to={urunDuzenlemeYolu(urun.id)} aria-label={`${urun.ad} ürününü düzenle`} title="Düzenle"><AiFillEdit className="my-1 fs-4" /></Link>
                       <button type="button" className="deleteBtn" onClick={() => sil(urun)} aria-label={`${urun.ad} ürününü sil`} title="Sil"><MdDeleteForever className="my-1 fs-4" /></button>
                       <button type="button" className="btn btn-sm btn-outline-success" onClick={() => yayinDegistir(urun.id)}>
                         {urun.yayinda ? "Yayından Kaldır" : "Yayımla"}

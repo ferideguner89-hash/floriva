@@ -1,12 +1,13 @@
-import React from 'react'
-import { useSelector } from 'react-redux'
-import { Navigate } from 'react-router-dom';
-
+import React from "react";
+import { useSelector } from "react-redux";
+import { Navigate } from "react-router-dom";
+import { demoHesapYolu } from "../Redux/AuthRouter/demoSession";
+import { etkinDemoHesabi } from "../Redux/AuthRouter/reducer";
 
 export default function PrivateRoute({ children, role }) {
-  const { isAuth, loginUser } = useSelector((state) => state.AuthReducer);
+  const hesap = useSelector(etkinDemoHesabi);
 
-  if (!isAuth) return <Navigate to="/loginPage" replace />;
-  if (role && loginUser.role !== role) return <Navigate to={loginUser.role === "admin" ? "/admin" : "/user"} replace />;
-  return children;
+  if (!hesap) return <Navigate to="/loginPage" replace />;
+  if (!role || hesap.role === role) return children;
+  return <Navigate to={demoHesapYolu(hesap)} replace />;
 }

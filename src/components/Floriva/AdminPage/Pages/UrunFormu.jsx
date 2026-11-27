@@ -88,7 +88,7 @@ export default function UrunFormu({ urun }) {
 
   return (
     <DIV className="mt-4">
-      <h1>{urun ? "Ürün Düzenle" : "Ürün Ekle"}</h1>
+      <h2>{urun ? "Ürün Düzenle" : "Ürün Ekle"}</h2>
       <form onSubmit={kaydet} noValidate>
         <label>Ürün Adı
           <input className="form-control" value={form.ad} onChange={(e) => alan("ad", e.target.value)} required />
@@ -134,7 +134,7 @@ export default function UrunFormu({ urun }) {
         {hata && <p role="alert">{hata}</p>}
         {bilgi && <p role="status">{bilgi}</p>}
         <button type="submit">{urun ? "Kaydet" : "Ürünü Kaydet"}</button>
-        {urun && <Link to="/admin" state={{ adminTab: "/AdminProductList" }}>Ürün Listesine Dön</Link>}
+        {urun && <Link to="/admin?bolum=urunler">Ürün Listesine Dön</Link>}
       </form>
     </DIV>
   );

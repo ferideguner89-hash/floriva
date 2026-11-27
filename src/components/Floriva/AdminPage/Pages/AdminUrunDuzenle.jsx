@@ -1,19 +1,27 @@
 import React from "react";
 import { useSelector } from "react-redux";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { katalogUrunleri } from "../../demoKatalog";
 import UrunFormu from "./UrunFormu";
 
-export function AdminUrunDuzenle() {
+export function EskiUrunDuzenlemeYolu() {
   const { id } = useParams();
-  const urun = useSelector(katalogUrunleri).find((item) => item.id === id);
+  return <Navigate to={urunDuzenlemeYolu(id)} replace />;
+}
+
+export function urunDuzenlemeYolu(id) {
+  return `/admin?bolum=urunler&islem=duzenle&urun=${encodeURIComponent(id)}`;
+}
+
+export function AdminUrunDuzenle({ urunId }) {
+  const urun = useSelector(katalogUrunleri).find((item) => item.id === urunId);
 
   if (!urun) {
     return (
-      <main className="container py-5">
-        <h1>Ürün bulunamadı</h1>
-        <Link to="/admin" state={{ adminTab: "/AdminProductList" }}>Ürün Listesine Dön</Link>
-      </main>
+      <section>
+        <h2>Ürün bulunamadı</h2>
+        <Link to="/admin?bolum=urunler">Ürün Listesine Dön</Link>
+      </section>
     );
   }
 

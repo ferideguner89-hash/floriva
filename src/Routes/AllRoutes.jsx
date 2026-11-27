@@ -33,7 +33,7 @@ import PrivateRoute from "./PrivateRoute";
 
 import SiparisOzeti from "../components/Payment/SiparisOzeti";
 
-import { AdminUrunDuzenle } from "../components/Floriva/AdminPage/Pages/AdminUrunDuzenle";
+import { EskiUrunDuzenlemeYolu } from "../components/Floriva/AdminPage/Pages/AdminUrunDuzenle";
 
 function EskiUrunYolu() {
   const { id } = useParams();
@@ -88,7 +88,7 @@ export default function AllRoutes() {
         <Route path="/admin" element={<PrivateRoute role="admin"><YonetimPaneli /></PrivateRoute>} />
         <Route
           path="/adminEditProduct/:id"
-          element={<PrivateRoute role="admin"><AdminUrunDuzenle /></PrivateRoute>}
+          element={<PrivateRoute role="admin"><EskiUrunDuzenlemeYolu /></PrivateRoute>}
         />
         <Route path="*" element={
           <FlorivaSayfa baslik="404 · Sayfa bulunamadı" aciklama="Aradığınız sayfa taşınmış olabilir.">

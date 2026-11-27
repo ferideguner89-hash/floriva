@@ -1,16 +1,13 @@
-import { LoginSuccess, LogoutUpdate } from "./actionTypes";
+import { demoOturumuDegisti } from "./actionTypes";
 
 export function authState(account = null) {
   return { isAuth: account !== null, loginUser: account ?? {} };
 }
 
 export function reducer(state = authState(), { type, payload }) {
-  switch (type) {
-    case LoginSuccess:
-      return authState(payload);
-    case LogoutUpdate:
-      return authState();
-    default:
-      return state;
-  }
+  return type === demoOturumuDegisti ? authState(payload) : state;
+}
+
+export function etkinDemoHesabi({ AuthReducer }) {
+  return AuthReducer.isAuth ? AuthReducer.loginUser : null;
 }

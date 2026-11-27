@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Navigate, useSearchParams } from "react-router-dom";
 import { loginDemo } from "../../Redux/AuthRouter/action";
+import { demoHesapYolu } from "../../Redux/AuthRouter/demoSession";
+import { etkinDemoHesabi } from "../../Redux/AuthRouter/reducer";
 import bitki from "./img/home.png";
 import "./Giris.css";
 
@@ -14,13 +16,13 @@ export default function Giris() {
   const [error, setError] = useState("");
   const timer = useRef(null);
   const dispatch = useDispatch();
-  const { isAuth, loginUser } = useSelector((state) => state.AuthReducer);
+  const hesap = useSelector(etkinDemoHesabi);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  if (isAuth) {
-    const hedef = loginUser.role === "admin" ? "/admin"
-      : searchParams.get("next") === "checkout" ? "/payment?ziyaretci=1" : "/user";
+  if (hesap) {
+    const hedef = hesap.role === "user" && searchParams.get("next") === "checkout"
+      ? "/payment?ziyaretci=1" : demoHesapYolu(hesap);
     return <Navigate to={hedef} replace />;
   }
 
