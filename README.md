@@ -150,13 +150,27 @@ npm run build
 
 ## Kaynak Şablon ve Kullanım İzinleri
 
-Floriva’nın başlangıcında Gardenium kaynak uygulamasının tamamı, Git geçmişiyle birlikte içe aktarıldı. Başlangıç sürümü `769f6ab` idi. Floriva’da katalog, demo oturum, sepet, sipariş ve yönetim işlevleri yeniden geliştirildi. Görsel tasarım, Bedimcode’un Responsive Plants Website şablonuyla ortak bileşenler içerir.
+Floriva’nın başlangıcında Gardenium kaynak uygulamasının tamamı, Git geçmişiyle birlikte içe aktarıldı. Başlangıç sürümü `769f6ab` idi. Görsel tasarım, Bedimcode’un Responsive Plants Website şablonuyla ortak bileşenler içerir.
+
+### Kullanılan görsel şablon
+
+- `src/App.css` dosyasındaki renk, tipografi, sayfa yerleşimi ve ekran boyutuna uyum kuralları. Üst menü, alt bilgi ve ürün kartlarında bu görsel yapı Floriva’ya uyarlandı.
+- `Steps.jsx`, `Capsule.jsx` ve yönetim panelindeki `DashCard.jsx` ile `StockCard.jsx` bileşenlerinde kaynak şablondan uyarlanan kart düzenleri.
+- `src/components/Floriva/img/` altında kaynaktan gelen `home.png`, `about.png` ve `product1.png`–`product6.png`.
+
+### Floriva’da geliştirilen işlevler
+
+- Yerel ürün kataloğu, filtreleme, sıralama ve otomatik ürün vitrini.
+- Demo oturumu ve rol kontrolü, sepet, sipariş, stok güncelleme ve yönetim grafikleri.
+- Duyuru ve dosya yönetimi, kurumsal içerik düzenleme, bakım rehberleri ve destek önizlemesi.
+
+Eski ürün adresleri Floriva sayfalarına yönlendirilir. Önceki tema tercihi okunur ve eski oturum anahtarı temizlenir.
 
 - [Gardenium — Ankit Kumar](https://github.com/ankitsimari/Gardenium)
 - [Gardenium kaynak geçmişi ve katkıda bulunanlar](https://github.com/ankitsimari/Gardenium/commits/master/)
 - [Responsive Plants Website — Bedimcode](https://github.com/bedimcode/responsive-plants-website)
 
-Kaynak şablonun ve bazı görsel varlıkların yeniden dağıtım izinleri henüz doğrulanmamıştır.
+Kaynak şablonun ve yukarıda listelenen sekiz görselin yeniden dağıtım izinleri henüz doğrulanmamıştır.
 
 ## Tasarım ve Geliştirme
 
