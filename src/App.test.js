@@ -35,7 +35,7 @@ beforeEach(() => {
     if (degistir) icerikKayitlari.set(anahtar, degistir(icerikKayitlari.get(anahtar)));
     return icerikKayitlari.get(anahtar);
   });
-  for (const key of [demoSessionKey, "token", katalogStorageKey, sepetStorageKey, ticaretStorageKey, "floriva.duyurular.v1"]) {
+  for (const key of [demoSessionKey, "token", "selected-theme", katalogStorageKey, sepetStorageKey, ticaretStorageKey, "floriva.duyurular.v1"]) {
     window.localStorage.removeItem(key);
   }
   window.sessionStorage.removeItem(demoSessionKey);
@@ -54,6 +54,19 @@ function florivaAc(adres, ekIcerik) {
     </Provider>
   );
 }
+
+test("önceki tema tercihi yüklenir ve yeni tercih sayfa yeniden açıldığında korunur", () => {
+  window.localStorage.setItem("selected-theme", "dark");
+  const katalog = florivaAc("/products");
+  expect(document.body).toHaveClass("dark-theme");
+  fireEvent.click(screen.getByRole("button", { name: "Açık temaya geç" }));
+  expect(window.localStorage.getItem("selected-theme")).toBe("light");
+  katalog.unmount();
+
+  florivaAc("/products");
+  expect(document.body).not.toHaveClass("dark-theme");
+  expect(screen.getByRole("button", { name: "Koyu temaya geç" })).toBeInTheDocument();
+});
 
 function TestGezinmesi() {
   const navigate = useNavigate();

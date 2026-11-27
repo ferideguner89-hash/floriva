@@ -150,9 +150,10 @@ npm run build
 
 ## Kaynak Şablon ve Kullanım İzinleri
 
-Floriva’nın başlangıç altyapısında Ankit Kumar’ın Gardenium projesi kullanılmıştır. Görsel tasarım, Bedimcode’un Responsive Plants Website şablonuyla ortak bileşenler içerir.
+Floriva’nın başlangıcında Gardenium kaynak uygulamasının tamamı, Git geçmişiyle birlikte içe aktarıldı. Başlangıç sürümü `769f6ab` idi. Floriva’da katalog, demo oturum, sepet, sipariş ve yönetim işlevleri yeniden geliştirildi. Görsel tasarım, Bedimcode’un Responsive Plants Website şablonuyla ortak bileşenler içerir.
 
 - [Gardenium — Ankit Kumar](https://github.com/ankitsimari/Gardenium)
+- [Gardenium kaynak geçmişi ve katkıda bulunanlar](https://github.com/ankitsimari/Gardenium/commits/master/)
 - [Responsive Plants Website — Bedimcode](https://github.com/bedimcode/responsive-plants-website)
 
 Kaynak şablonun ve bazı görsel varlıkların yeniden dağıtım izinleri henüz doğrulanmamıştır.
