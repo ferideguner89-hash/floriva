@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="./public/floriva-icon-192.png" width="88" height="88" alt="Floriva yaprak logosu">
-</p>
-
 <h1 align="center">Floriva</h1>
 
 <p align="center">Çiçek ve bitki kataloğu, bakım rehberleri ve demo yönetim paneli.</p>
@@ -11,6 +7,10 @@
   <img src="https://img.shields.io/badge/Redux-3E6553?style=flat-square" alt="Redux">
   <img src="https://img.shields.io/badge/Bootstrap-3E6553?style=flat-square" alt="Bootstrap">
   <img src="https://img.shields.io/badge/Chart.js-3E6553?style=flat-square" alt="Chart.js">
+</p>
+
+<p align="center">
+  <img src="./docs/screenshots/ana-sayfa.jpg" alt="Floriva ana sayfasının masaüstü görünümü">
 </p>
 
 ## İçindekiler
@@ -62,23 +62,35 @@ Proje eğitim amaçlıdır. Demo sipariş ve destek önizlemesi tarayıcıda ça
 
 ## Proje Ekran Görüntüleri
 
-Depoda yayımlanmış ekran görüntüsü bulunmuyor.
+### Ürünler ve Alışveriş
 
-### Ana Sayfa
+![Ana sayfadaki otomatik ürün sliderı](./docs/screenshots/urun-slideri.jpg)
 
-Otomatik geçişli ürün vitrini ve güncel duyurular.
+| Ürün kataloğu | Ürün detayı |
+| --- | --- |
+| ![Kategori filtreleri ve ürün kartları](./docs/screenshots/urun-katalogu.jpg) | ![Aşkın Ateşi ürününün görseli, fiyatı ve özellikleri](./docs/screenshots/urun-detayi.jpg) |
 
-### Ürün Kataloğu
+### Bakım, Destek ve İstatistikler
 
-Kategori filtreleri, fiyat sıralaması ve ürün detaylarına geçiş.
+| Bitki bakım rehberi | Bağış ağacı |
+| --- | --- |
+| ![Sulama rehberi ve bitki gruplarına göre öneriler](./docs/screenshots/bitki-bakim-rehberi.jpg) | ![Bağış ağacı ve demo destek tutarı seçenekleri](./docs/screenshots/bagis-agaci.jpg) |
+
+![Sayılarla Floriva sayfasındaki ürün ve bakım rehberi grafikleri](./docs/screenshots/sayilarla-floriva.jpg)
 
 ### Yönetim Paneli
 
-Stok ve sipariş özetleriyle beş bölümlü yönetim menüsü.
+![Genel Bakış ekranında stok ve demo sipariş grafikleri](./docs/screenshots/yonetim-paneli.jpg)
+
+| Ürün yönetimi | Duyuru yönetimi |
+| --- | --- |
+| ![Yönetim panelinde ürün listesi ve stok adetleri](./docs/screenshots/urun-yonetimi.jpg) | ![Yönetim panelinde duyuru ekleme ve mevcut duyuruları düzenleme alanları](./docs/screenshots/duyuru-yonetimi.jpg) |
 
 ### Mobil Görünüm
 
-Dar ekranlarda açılır gezinme menüsü ve ekrana uyum sağlayan ürün kartları.
+<p align="center">
+  <img src="./docs/screenshots/mobil-ana-sayfa.jpg" width="360" alt="Floriva ana sayfası ve kapalı gezinme menüsünün mobil görünümü">
+</p>
 
 ## Temel Teknolojiler
 
