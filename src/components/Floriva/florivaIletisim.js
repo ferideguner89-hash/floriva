@@ -12,5 +12,5 @@ export const florivaIletisim = {
     { ad: "Facebook", url: "" },
     { ad: "Pinterest", url: "" },
   ],
-  tasarimci: "", // Footer’da gösterilecek ad soyadı yazın.
+  tasarimci: "AD SOYAD",
 };

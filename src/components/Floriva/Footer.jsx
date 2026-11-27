@@ -12,6 +12,7 @@ export default function Footer() {
   const { demo, adres, demoHaritaKonumu, telefon, musteriIliskileriEposta, sosyalMedya, tasarimci } = kurumsalFirma(iletisim);
   const adresEtiketi = demo ? (adres === demoHaritaKonumu ? "Örnek konum" : "Örnek iletişim adresi") : "Adres";
   const hesaplar = sosyalMedya.filter(({ url }) => demo || url);
+  const tasarimciAdi = tasarimci && tasarimci !== "AD SOYAD" ? tasarimci : "Feride Güner";
 
   return (
     <footer className="footer section">
@@ -65,7 +66,7 @@ export default function Footer() {
       <div className="footer__copy">
         <p className="mb-1 fw-bold">© 2026 Floriva</p>
         {demo && <p className="mb-1">Floriva bir eğitim projesidir. Konum ve iletişim bilgileri örnek amaçlıdır.</p>}
-        <p className="mb-0">Web Tasarımı: {tasarimci || "Tasarımcı bilgisi henüz eklenmedi"}</p>
+        <p className="mb-0">Tasarım ve Geliştirme: {tasarimciAdi}</p>
       </div>
     </footer>
   );
