@@ -1,5 +1,7 @@
 <h1 align="center">Floriva</h1>
 
+<p align="center"><a href="https://ferideguner89-hash.github.io/floriva/">Canlı siteyi ziyaret et</a></p>
+
 <p align="center">Çiçek ve bitki kataloğu, bakım rehberleri ve demo yönetim paneli.</p>
 
 <p align="center">
@@ -9,113 +11,66 @@
   <img src="https://img.shields.io/badge/Chart.js-3E6553?style=flat-square" alt="Chart.js">
 </p>
 
-<p align="center">
-  <img src="./docs/screenshots/ana-sayfa.jpg" alt="Floriva ana sayfasının masaüstü görünümü">
-</p>
+## Proje hakkında
 
-## İçindekiler
+Floriva, Kocaeli Üniversitesi Bilişim Sistemleri Mühendisliği Bölümünde TBL303 Web Tasarımı dersi için geliştirilen duyarlı bir web uygulamasıdır. Ziyaretçiler çiçek ve bitkileri inceleyebilir, bakım bilgilerine ulaşabilir ve demo sipariş oluşturabilir. Yönetim paneli ürün, stok ve içerik yönetimi sunar.
 
-- [Proje Hakkında](#proje-hakkında)
-- [Ziyaretçi Özellikleri](#ziyaretçi-özellikleri)
-- [Yönetim Paneli](#yönetim-paneli)
-- [Proje Ekran Görüntüleri](#proje-ekran-görüntüleri)
-- [Temel Teknolojiler](#temel-teknolojiler)
-- [Sistem Mimarisi ve İş Akışı](#sistem-mimarisi)
-- [Kurulum ve Çalıştırma](#kurulum-ve-çalıştırma)
-- [Kaynak Şablon ve Kullanım İzinleri](#kaynak-sablon)
-- [Tasarım ve Geliştirme](#tasarım-ve-geliştirme)
+Uygulama eğitim ve tanıtım amaçlıdır; gerçek ödeme veya bağış işlemi yapılmaz.
 
-## Proje Hakkında
-
-Floriva, Kocaeli Üniversitesi Teknoloji Fakültesi Bilişim Sistemleri Mühendisliği Bölümünde 2026–2027 güz dönemi TBL303 Web Tasarımı dersi kapsamında geliştirilen, farklı ekran boyutlarına uyumlu bir web uygulamasıdır.
-
-Ziyaretçiler çiçek ve bitkileri inceleyebilir, bakım rehberlerine ulaşabilir ve demo sipariş oluşturabilir. Yöneticiler ürün ve stok bilgilerini, duyuruları ve kurumsal sayfaları aynı uygulamadan düzenleyebilir.
-
-Proje eğitim amaçlıdır. Demo sipariş ve destek önizlemesi tarayıcıda çalışır. Gerçek ödeme veya bağış işlemi yapılmaz.
-
-## Demo Girişi
+## Demo giriş bilgileri
 
 | Rol | E-posta | Şifre |
 | --- | --- | --- |
 | Yönetici | `yonetici@floriva.example` | `FlorivaAdmin2026!` |
 | Ziyaretçi | `ziyaretci@floriva.example` | `FlorivaKullanici2026!` |
 
-Bu herkese açık örnek hesaplar gerçek kullanıcı bilgisi değildir. Oturum `sessionStorage` içinde, katalog, sepet, sipariş ve içerik verileri tarayıcı depolamasında tutulur; sunucuya veya diğer cihazlara aktarılmaz. Tarayıcı verisi temizlenirse demo kayıtları silinebilir.
+Bunlar herkese açık örnek hesaplardır. Oturum ve uygulama verileri tarayıcıda tutulur; farklı cihazlara aktarılmaz. Tarayıcı verisi temizlendiğinde demo kayıtları silinebilir.
 
-## Ziyaretçi Özellikleri
+## Ziyaretçi özellikleri
 
-### Ürün ve Alışveriş
-
-- Otomatik geçişli ürün vitrini, filtrelenebilir katalog ve ürün detayları
+- Filtrelenebilir ürün kataloğu, ürün detayları ve otomatik ürün vitrini
 - Demo müşteri hesabı, sepet, sipariş onayı ve sipariş geçmişi
-
-### Kurumsal İçerikler
-
-- Hakkımızda, Misyon-Vizyon, Birimlerimiz ve Sayılarla Floriva
-- Duyurular, harita ve iletişim formu
+- Hakkımızda, misyon ve vizyon, birimler, duyurular ve iletişim formu
+- Sulama, ışık ve mevsimsel bakım rehberleri
 - Bağış ağacı ve destek önizlemesi
 
-### Bitki Bakımı
-
-- Sulama, ışık ihtiyacı ve mevsimsel bakım rehberleri
-
-## Yönetim Paneli
+## Yönetim paneli
 
 | Bölüm | İşlev |
 | --- | --- |
 | Genel Bakış | Stok ve sipariş özetlerini kart ve grafiklerle gösterir. |
-| Ürün Yönetimi | Ürünleri listeler, ekler, düzenler ve stok bilgilerini günceller. |
-| Duyuru Yönetimi | Duyuru ekleme, düzenleme, silme ve PDF, Word veya görsel ekleme işlemlerini sağlar. |
+| Ürün Yönetimi | Ürünleri ekler, düzenler, listeler ve stok bilgilerini günceller. |
+| Duyuru Yönetimi | Duyuru ekleme, düzenleme, silme ve dosya ekleme işlemlerini sağlar. |
 | İçerik Yönetimi | Kurumsal sayfaların metin ve görsellerini düzenler. |
 | Sipariş Yönetimi | Demo siparişleri listeler ve durumlarını günceller. |
 
-## Proje Ekran Görüntüleri
+## Ekran görüntüleri
 
-Ekran görüntüleri güncel üretim derlemesinden alındı.
-
-### Ürünler ve Alışveriş
-
-![Ana sayfadaki otomatik ürün sliderı](./docs/screenshots/urun-slideri.jpg)
-
-| Ürün kataloğu | Ürün detayı |
+| Ana sayfa | Ürün kataloğu |
 | --- | --- |
-| ![Kategori filtreleri ve ürün kartları](./docs/screenshots/urun-katalogu.jpg) | ![Monstera ürününün görseli, fiyatı ve özellikleri](./docs/screenshots/urun-detayi.jpg) |
+| ![Floriva ana sayfası](./docs/screenshots/ana-sayfa.jpg) | ![Ürün kataloğu](./docs/screenshots/urun-katalogu.jpg) |
 
-### Bakım, Destek ve İstatistikler
-
-| Bitki bakım rehberi | Bağış ağacı |
+| Ürün detayı | Yönetim paneli |
 | --- | --- |
-| ![Sulama rehberi ve bitki gruplarına göre öneriler](./docs/screenshots/bitki-bakim-rehberi.jpg) | ![Bağış ağacı ve demo destek tutarı seçenekleri](./docs/screenshots/bagis-agaci.jpg) |
+| ![Ürün detay sayfası](./docs/screenshots/urun-detayi.jpg) | ![Yönetim paneli genel bakışı](./docs/screenshots/yonetim-paneli.jpg) |
 
-![Sayılarla Floriva sayfasındaki ürün ve bakım rehberi grafikleri](./docs/screenshots/sayilarla-floriva.jpg)
+### Mobil görünüm
 
-### Yönetim Paneli
+![Floriva mobil ana sayfası](./docs/screenshots/mobil-ana-sayfa.jpg)
 
-![Genel Bakış ekranında stok ve demo sipariş grafikleri](./docs/screenshots/yonetim-paneli.jpg)
+Diğer proje ekran görüntüleri [ekran görüntüleri klasöründe](./docs/screenshots/) bulunur.
 
-| Ürün yönetimi | Duyuru yönetimi |
+## Teknolojiler
+
+| Teknoloji | Kullanım |
 | --- | --- |
-| ![Yönetim panelinde ürün listesi ve stok adetleri](./docs/screenshots/urun-yonetimi.jpg) | ![Yönetim panelinde duyuru ekleme ve mevcut duyuruları düzenleme alanları](./docs/screenshots/duyuru-yonetimi.jpg) |
+| React ve React Router | Arayüz bileşenleri, gezinme ve yönetim rotaları |
+| Redux | Katalog, içerik, sepet ve demo oturum durumu |
+| Bootstrap ve Material UI | Duyarlı düzen ve arayüz bileşenleri |
+| Chart.js | Stok ve sipariş grafiklerini oluşturma |
+| LocalStorage, IndexedDB ve SessionStorage | Tarayıcıda uygulama verilerini ve demo oturumunu saklama |
 
-### Mobil Görünüm
-
-<p align="center">
-  <img src="./docs/screenshots/mobil-ana-sayfa.jpg" width="390" alt="Floriva ana sayfası ve kapalı gezinme menüsünün mobil görünümü">
-</p>
-
-## Temel Teknolojiler
-
-| Teknoloji | Projedeki görevi |
-| --- | --- |
-| React ve React Router | Arayüz bileşenleri, sayfa gezinmesi ve yönetim rotalarının korunması |
-| Redux | Katalog, içerik, sepet ve demo oturum durumunun yönetimi |
-| Bootstrap ve Material UI | Ekrana uyumlu düzen ve arayüz bileşenleri |
-| Chart.js | Stok ve sipariş verilerinin görselleştirilmesi |
-| LocalStorage, IndexedDB ve SessionStorage | Tarayıcıda ticaret verileri, içerik ve demo oturumu için depolama |
-
-<a name="sistem-mimarisi"></a>
-
-## Sistem Mimarisi ve İş Akışı
+## Sistem mimarisi ve iş akışı
 
 ### Sistem mimarisi
 
@@ -146,9 +101,7 @@ flowchart TD
     class Kayit,Panel vurgu
 ```
 
-## Kurulum ve Çalıştırma
-
-Depoyu indirin, bağımlılıkları yükleyin ve uygulamayı başlatın.
+## Kurulum ve çalıştırma
 
 ```bash
 git clone https://github.com/ferideguner89-hash/floriva.git
@@ -157,79 +110,20 @@ npm install
 npm start
 ```
 
-Testleri çalıştırın.
+Üretim derlemesi için `npm run build` komutunu kullanın. Testleri `npm test -- --watchAll=false` ile çalıştırabilirsiniz.
 
-```bash
-npm test -- --watchAll=false
-```
+## GitHub Pages
 
-Üretim derlemesini oluşturun.
+Uygulama [GitHub Pages üzerinde yayımlanır](https://ferideguner89-hash.github.io/floriva/). `main` dalına gönderilen değişiklikler GitHub Actions workflow'u ile derlenir ve dağıtılır. Son yayın başarılıdır.
 
-```bash
-npm run build
-```
+## Kaynaklar ve kullanım izinleri
 
-### GitHub Pages
+Floriva'nın başlangıcında Ankit Kumar'ın [Gardenium](https://github.com/ankitsimari/Gardenium) kaynak uygulaması ve Git geçmişi projeye aktarıldı; başlangıçtaki kaynak sürüm `769f6ab` idi. [Gardenium commit geçmişi](https://github.com/ankitsimari/Gardenium/commits/master/) bu aktarımı ve katkıda bulunanları gösterir. Arayüzde ayrıca [Bedimcode Responsive Plants Website](https://github.com/bedimcode/responsive-plants-website) kaynak atfı korunur.
 
-Beklenen yayın adresi: https://ferideguner89-hash.github.io/floriva/ (GitHub Pages ayarı ve dağıtımı doğrulandıktan sonra etkinleşir). Uygulama `package.json` içindeki `homepage` ayarıyla `/floriva/` alt yoluna göre derlenir. `HashRouter`, ziyaretçi ve yönetim rotalarının GitHub Pages üzerinde doğrudan açılmasını sağlar. `main` dalına gönderilen commitler `.github/workflows/pages.yml` üzerinden derlenir ve `build/` klasörü yayımlanır. GitHub deposunda **Settings → Pages → Build and deployment → Source → GitHub Actions** seçili olmalıdır.
+Kaynak depolarında incelenen README ve dosya listelerinde Gardenium veya Bedimcode şablonunun yeniden dağıtımına izin veren bir lisans kaydı doğrulanamadı. Bu atıflar gerçek geliştirme geçmişini belirtir; eski kaynak ve commit'lerin izin durumu değişmez. Güncel Floriva sayfa tasarımları proje için geliştirildi. [Üçüncü taraf kaynakları ve lisanslar](./docs/UCUNCU-TARAF-LISANSLARI.md) ve [MIT lisans taslağı](./docs/MIT-LISANS-TASLAGI.md) hakkında daha fazla bilgi içerir.
 
-<a name="kaynak-sablon"></a>
+18 Pexels fotoğrafının kaynak ve lisans ayrıntıları [görsel kaynakları belgesindedir](./docs/GORSEL-KAYNAKLARI.md).
 
-## Kaynak Şablon ve Kullanım İzinleri
+## Tasarım ve geliştirme
 
-Floriva’nın başlangıcında Gardenium kaynak uygulamasının tamamı, Git geçmişiyle birlikte içe aktarıldı. Başlangıç sürümü `769f6ab` idi. Görsel tasarım, Bedimcode’un Responsive Plants Website şablonuyla ortak bileşenler içerir.
-
-### Güncel arayüz
-
-Floriva’nın yeşil renk paleti ve bitki mağazası kimliği korunuyor. Ana stil dosyası, gezinme, alt bilgi, ana sayfa, ürün kartları ve yönetim panelleri için özgün yerleşimler geliştirildi. Açık lisanslı hazır arayüz yapı taşları olarak Bootstrap 5.3.2 ve Material UI bileşenleri kullanılıyor.
-
-[Lisans envanteri ve kaynaklar](./docs/UCUNCU-TARAF-LISANSLARI.md) · [Floriva için MIT lisans taslağı](./docs/MIT-LISANS-TASLAGI.md)
-
-### Floriva’da geliştirilen işlevler
-
-- Yerel ürün kataloğu, filtreleme, sıralama ve otomatik ürün vitrini.
-- Demo oturumu ve rol kontrolü, sepet, sipariş, stok güncelleme ve yönetim grafikleri.
-- Duyuru ve dosya yönetimi, kurumsal içerik düzenleme, bakım rehberleri ve destek önizlemesi.
-
-Eski ürün adresleri Floriva sayfalarına yönlendirilir. Önceki tema tercihi okunur ve eski oturum anahtarı temizlenir.
-
-- [Gardenium — Ankit Kumar](https://github.com/ankitsimari/Gardenium)
-- [Gardenium kaynak geçmişi ve katkıda bulunanlar](https://github.com/ankitsimari/Gardenium/commits/master/)
-- [Responsive Plants Website — Bedimcode](https://github.com/bedimcode/responsive-plants-website)
-
-Gardenium ve Bedimcode kaynak depolarında incelenen README ve dosya listelerinde şablonun yeniden dağıtım iznini doğrulayan bir lisans kaydı bulunamadı. Atıflar tarihsel kaynağı gösterir. Eski commit’lerin izin durumu aynıdır.
-
-### Bitki görsellerinin kaynakları
-
-Ana sayfa, tanıtım, vitrin, buket ve saksı bitkisi görselleri için 18 Pexels fotoğrafı kullanıldı. Her kaynak sayfasındaki ücretsiz kullanım ibaresi 28 Kasım 2026 tarihinde kontrol edildi. Pexels Lisansı web sitelerinde kullanıma ve düzenlemeye izin verir, atıf zorunlu değildir. Pexels, fotoğrafların tek başına dağıtımını veya satışını yasaklar. Floriva bunları uygulama arayüzünün parçası olarak kullanır. [Pexels Lisansı](https://www.pexels.com/license/) · [Kullanım koşulları](https://www.pexels.com/terms-of-service/)
-
-Fotoğraflar mevcut kare ve portre oranlarına göre kırpılıp WebP olarak yerel dosyalara kaydedildi. Tablodaki dosyalar `src/components/Floriva/img/` altında yer alır. Duyuru ve bakım sayfaları katalogla aynı ilgili dosyaları kullanır. Ana sayfa ve tanıtım için orijinal Pexels dosyaları korunarak yalnızca arka planları şeffaflaştırılmış WebP türevleri hazırlandı.
-
-| Dosya | Kullanım | Fotoğrafçı ve kaynak | Lisans |
-| --- | --- | --- | --- |
-| `home.webp`, `home-cutout.webp` | Ana sayfa · saksıda Monstera | [Danna Putra · Pexels 32293880](https://www.pexels.com/photo/monstera-deliciosa-plant-in-white-pot-32293880/) | [Pexels Lisansı](https://www.pexels.com/license/) |
-| `about.webp`, `about-cutout.webp` | Tanıtım · üç saksıda kaktüs | [Scott Webb · Pexels 1903965](https://www.pexels.com/photo/three-potted-cactus-plants-1903965/) | [Pexels Lisansı](https://www.pexels.com/license/) |
-| `product1.webp` | Kaktüs | [Rafa De · Pexels 97260](https://www.pexels.com/photo/green-cactus-potted-plant-on-white-ceramic-pot-97260/) | [Pexels Lisansı](https://www.pexels.com/license/) |
-| `product2.webp` | Saksı Kaktüsü | [EL The Explorer · Pexels 12243539](https://www.pexels.com/photo/a-cactus-in-a-pot-12243539/) | [Pexels Lisansı](https://www.pexels.com/license/) |
-| `product3.webp` | Aloe Vera | [Tara Winstead · Pexels 7663180](https://www.pexels.com/photo/an-aloe-vera-plant-in-a-small-white-pot-7663180/) | [Pexels Lisansı](https://www.pexels.com/license/) |
-| `product4.webp` | Sukulent · Echeveria | [Atul Mohan · Pexels 33322495](https://www.pexels.com/photo/echeveria-succulent-in-terracotta-pot-33322495/) | [Pexels Lisansı](https://www.pexels.com/license/) |
-| `product5.webp` | Saksı Sukulenti · yeşim bitkisi | [Amelia Cui · Pexels 8507297](https://www.pexels.com/photo/a-close-up-shot-of-a-succulent-in-a-pot-8507297/) | [Pexels Lisansı](https://www.pexels.com/license/) |
-| `product6.webp` | Yeşil Bitki · salon sarmaşığı | [Aleksander Dumała · Pexels 20075996](https://www.pexels.com/photo/close-up-of-a-pothos-plant-in-a-white-pot-20075996/) | [Pexels Lisansı](https://www.pexels.com/license/) |
-| `cicekbuketleri/gul.webp` | Aşkın Ateşi · kırmızı gül buketi | [Edanur Sonkaya · Pexels 17352948](https://www.pexels.com/photo/red-roses-in-bouquet-17352948/) | [Pexels Lisansı](https://www.pexels.com/license/) |
-| `cicekbuketleri/papatya.webp` | Bahar Esintisi · papatya buketi | [DUET. PHOTO · Pexels 29448336](https://www.pexels.com/photo/beautiful-bouquet-of-daisies-wrapped-in-paper-29448336/) | [Pexels Lisansı](https://www.pexels.com/license/) |
-| `cicekbuketleri/lale.webp` | Pembe Düşler · pembe lale buketi | [umut izgi · Pexels 24738255](https://www.pexels.com/photo/pink-tulips-bouquet-24738255/) | [Pexels Lisansı](https://www.pexels.com/license/) |
-| `cicekbuketleri/lilyum.webp` | Lilyum Zarafeti · beyaz lilyumlar | [Rafael Albaladejo · Pexels 15436097](https://www.pexels.com/photo/casa-blanca-oriental-lilies-on-white-base-15436097/) | [Pexels Lisansı](https://www.pexels.com/license/) |
-| `saksibitkileri/beyaz-orkide.webp` | Beyaz Orkide | [Jan Kopřiva · Pexels 11577347](https://www.pexels.com/photo/a-close-up-shot-of-potted-white-orchids-11577347/) | [Pexels Lisansı](https://www.pexels.com/license/) |
-| `saksibitkileri/monstera.webp` | Monstera | [Rejoice Denhere · Pexels 27022471](https://www.pexels.com/photo/a-monstera-plant-in-a-white-pot-27022471/) | [Pexels Lisansı](https://www.pexels.com/license/) |
-| `saksibitkileri/baris-cicegi.webp` | Barış Çiçeği | [Manish Walter · Pexels 21656889](https://www.pexels.com/photo/peace-lily-flower-in-a-white-pot-against-black-background-21656889/) | [Pexels Lisansı](https://www.pexels.com/license/) |
-| `saksibitkileri/pasa-kilici.webp` | Paşa Kılıcı | [Damian Apanasowicz · Pexels 4185555](https://www.pexels.com/photo/snake-plant-on-a-white-pot-4185555/) | [Pexels Lisansı](https://www.pexels.com/license/) |
-| `saksibitkileri/kaucuk-bitkisi.webp` | Kauçuk Bitkisi | [Alex Staudinger · Pexels 4596578](https://www.pexels.com/photo/a-plant-with-white-background-4596578/) | [Pexels Lisansı](https://www.pexels.com/license/) |
-| `saksibitkileri/sukulent-aranzmani.webp` | Sukulent Aranjmanı | [Natalia Sevruk · Pexels 36620944](https://www.pexels.com/photo/close-up-of-various-succulents-in-decorative-pot-36620944/) | [Pexels Lisansı](https://www.pexels.com/license/) |
-
-Önceki `home.png`, `about.png` ve `product1.png`–`product6.png` dosyaları Gardenium’un `769f6ab` kaynak ağacına kadar izlenebiliyor. Eski buket ve saksı bitkisi PNG’leri Floriva’nın Git geçmişinde yer alıyor. Güncel uygulama yukarıda kaynakları belirtilen 18 Pexels fotoğrafını ve ana sayfa ile tanıtım için bunlardan türetilen şeffaf WebP görsellerini kullanır. Gardenium ve Bedimcode atıfları projenin gerçek geliştirme geçmişini belgelemeye devam eder.
-
-## Tasarım ve Geliştirme
-
-**Feride Güner**
-
-Kocaeli Üniversitesi · Bilişim Sistemleri Mühendisliği · TBL303 Web Tasarımı
+**Feride Güner** · Kocaeli Üniversitesi · Bilişim Sistemleri Mühendisliği · TBL303 Web Tasarımı
