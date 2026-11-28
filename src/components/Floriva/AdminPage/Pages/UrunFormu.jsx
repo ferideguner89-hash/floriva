@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import styled from "styled-components";
 import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { katalogKategorileri, katalogGorselleri } from "../../demoKatalog";
@@ -87,7 +86,7 @@ export default function UrunFormu({ urun }) {
   const gorsel = katalogGorselleri.find(({ id }) => id === form.gorselId);
 
   return (
-    <DIV className="mt-4">
+    <div className="admin-product-form mt-4">
       <h2>{urun ? "Ürün Düzenle" : "Ürün Ekle"}</h2>
       <form onSubmit={kaydet} noValidate>
         <label>Ürün Adı
@@ -133,22 +132,9 @@ export default function UrunFormu({ urun }) {
         </label>
         {hata && <p role="alert">{hata}</p>}
         {bilgi && <p role="status">{bilgi}</p>}
-        <button type="submit">{urun ? "Kaydet" : "Ürünü Kaydet"}</button>
+        <button type="submit" className="button">{urun ? "Kaydet" : "Ürünü Kaydet"}</button>
         {urun && <Link to="/admin?bolum=urunler">Ürün Listesine Dön</Link>}
       </form>
-    </DIV>
+    </div>
   );
 }
-
-const DIV = styled.div`
-  max-width: 400px;
-  margin: auto;
-  form { display: flex; flex-direction: column; gap: 20px; align-items: center; }
-  label, fieldset { width: 100%; }
-  input:not([type="checkbox"]), select { min-height: 40px; width: 100%; }
-  button {
-    min-height: 35px; width: 50%;
-    border: 1px solid var(--first-color); background: var(--first-color); color: white;
-  }
-  button:hover { background: white; color: var(--first-color); }
-`;

@@ -2,14 +2,14 @@ import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import "./FlorivaSayfa.css";
 
-export default function FlorivaSayfa({ baslik, aciklama, gorsel, alt, children }) {
+export default function FlorivaSayfa({ baslik, aciklama, gorsel, alt, children, className = "" }) {
   const { pathname, hash } = useLocation();
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
 
   return (
-    <main className="container py-5 floriva-sayfa">
+    <main className={`container py-5 floriva-sayfa ${className}`}>
       <header className="floriva-panel mb-4">
         <div className="row g-4 align-items-center">
           <div className={gorsel ? "col-md-7" : "col-12"}>

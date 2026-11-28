@@ -21,7 +21,7 @@ export default function SepeteEkle({ urun, compact = false }) {
     <>
       <button
         type="button"
-        className={compact ? "button--flex product__button" : "button button--flex border-0"}
+        className={compact ? "plant-card__add" : "button button--flex border-0"}
         disabled={Boolean(uyari)}
         title={compact ? uyari || mesaj || "Sepete Ekle" : undefined}
         aria-label={compact ? `${urun.ad} sepete ekle` : undefined}

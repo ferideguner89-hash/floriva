@@ -1,143 +1,51 @@
 .floriva-login {
-  max-width: 1040px;
-  padding-block: clamp(1.5rem, 4.5vw, 3.5rem);
+  width: min(calc(100% - 2rem), 27rem);
+  margin-inline: auto;
+  padding-block: clamp(2.75rem, 7vw, 6rem);
 }
 
-.floriva-login__layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  overflow: hidden;
-  border: 1px solid var(--first-color-light);
-  border-radius: 22px;
-  background: var(--container-color);
-  box-shadow: 0 16px 42px rgb(30 58 43 / 10%);
-}
-
-.floriva-login__welcome,
-.floriva-login__panel {
-  padding: clamp(1.5rem, 4.5vw, 3.5rem);
-  min-width: 0;
-}
-
-.floriva-login__welcome {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  background: radial-gradient(ellipse at 70% 85%, #50705a, #294638 78%);
-  color: #f7f4e8;
-}
-
+.floriva-login__welcome { margin-block-end: 1.75rem; }
 .floriva-login__welcome h1 {
-  max-width: 13ch;
-  margin-bottom: 0.8rem;
-  color: #fff;
-  font-size: clamp(2rem, 4.4vw, 3.5rem);
-  line-height: 1.12;
+  max-inline-size: 16ch;
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 2.55rem);
+  line-height: 1.18;
+  letter-spacing: -.035em;
 }
 
-.floriva-login__welcome img {
-  width: clamp(10rem, 20vw, 15rem);
-  height: auto;
-  align-self: center;
-  margin-top: 0.5rem;
-  filter: drop-shadow(0 14px 12px rgb(12 32 19 / 20%));
-}
+.floriva-login__panel h2 { font-size: 1.15rem; margin-bottom: .4rem; }
+.floriva-login__panel p { margin-bottom: 1.25rem; }
+.floriva-login__panel form { display: grid; gap: .55rem; }
+.floriva-login__panel label { color: var(--title-color); font-weight: 600; }
+.floriva-login__panel label[for="floriva-password"] { margin-top: .65rem; }
 
-.floriva-login__panel {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  color: var(--text-color);
-}
-
-.floriva-login__panel form {
-  display: grid;
-  gap: 0.55rem;
-  margin-top: 0.75rem;
-}
-
-.floriva-login__panel label {
+.floriva-login__panel input, .floriva-login__password {
+  min-height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--container-color);
   color: var(--title-color);
-  font-weight: 600;
 }
-
 .floriva-login__panel input {
   width: 100%;
   min-width: 0;
-  min-height: 3rem;
-  padding: 0.65rem 0.85rem;
-  border: 1px solid var(--first-color-light);
-  border-radius: 9px;
-  background: var(--body-color);
-  color: var(--title-color);
+  padding: .6rem .75rem;
   font: inherit;
 }
-
-.floriva-login__panel input::placeholder {
-  color: var(--text-color);
-}
-
-.floriva-login__panel label[for="floriva-password"] {
-  margin-top: 0.7rem;
-}
-
-.floriva-login__password {
-  display: flex;
-  align-items: center;
-  border: 1px solid var(--first-color-light);
-  border-radius: 9px;
-  background: var(--body-color);
-}
-
-.floriva-login__password input {
-  border: 0;
-}
-
+.floriva-login__panel input::placeholder { color: var(--text-color); }
+.floriva-login__password { display: flex; align-items: center; }
+.floriva-login__password input { border: 0; }
 .floriva-login__password button {
   flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 2.75rem;
-  margin-right: 0.35rem;
-  padding: 0.45rem 0.55rem;
+  min-height: 44px;
+  padding: .4rem .6rem;
   border: 0;
-  border-radius: 6px;
+  border-radius: .4rem;
   background: transparent;
-  color: var(--title-color);
-  font-size: 0.875rem;
+  color: var(--first-color);
+  font-size: .875rem;
 }
-
-.floriva-login__panel :is(input, button):focus-visible {
-  outline: 2px solid var(--title-color);
-  outline-offset: 2px;
-}
-
-.floriva-login__submit {
-  margin-top: 0.7rem;
-}
-
-.floriva-login__submit:disabled {
-  opacity: 0.75;
-  cursor: wait;
-}
-
-.floriva-login__error {
-  margin: 0.3rem 0 0;
-  color: var(--title-color);
-}
-
-@media (max-width: 767.98px) {
-  .floriva-login__layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .floriva-login__welcome h1 {
-    max-width: none;
-  }
-
-  .floriva-login__welcome img {
-    width: 8rem;
-    margin-top: 0;
-  }
-}
+.floriva-login__password button i { margin-inline-end: .3rem; }
+.floriva-login__submit { margin-top: .65rem; }
+.floriva-login__submit:disabled { cursor: wait; }
+.floriva-login__panel .floriva-login__error { margin: .25rem 0 0; color: var(--title-color); }

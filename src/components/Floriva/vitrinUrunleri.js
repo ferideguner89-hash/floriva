@@ -1,9 +1,9 @@
-import product1 from "./img/product1.png";
-import product2 from "./img/product2.png";
-import product3 from "./img/product3.png";
-import product4 from "./img/product4.png";
-import product5 from "./img/product5.png";
-import product6 from "./img/product6.png";
+import product1 from "./img/product1.webp";
+import product2 from "./img/product2.webp";
+import product3 from "./img/product3.webp";
+import product4 from "./img/product4.webp";
+import product5 from "./img/product5.webp";
+import product6 from "./img/product6.webp";
 
 export const vitrinUrunleri = [
   { slug: "kaktus", gorsel: product1, ad: "Kaktüs", fiyat: 249, aciklama: "Güneş alan bir pencere için kompakt bir kaktüs.", ozellikler: { Tür: "Kaktüs" } },

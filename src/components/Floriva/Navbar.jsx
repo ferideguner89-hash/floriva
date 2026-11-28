@@ -1,9 +1,7 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import React, { useEffect, useRef, useState } from "react";
-import { GiHamburgerMenu } from "react-icons/gi";
 import { useSelector } from "react-redux";
-import { BsCartFill } from "react-icons/bs";
-import { BiUserCircle } from "react-icons/bi";
+import { BsCartFill, BsList, BsPersonCircle } from "react-icons/bs";
 import KullaniciHesabi from "./KullaniciHesabi";
 import { sepetKayitlari } from "../../Redux/sepet";
 import "./Navbar.css";
@@ -80,35 +78,35 @@ export default function Navbar({ gizli }) {
   if (gizli) return null;
 
   return (
-    <header className="sticky-top whiteBg">
-      <nav ref={navRef} className="navbar navbar-expand-xl floriva-navbar" aria-label="Ana gezinme" onKeyDown={escape}>
-        <div className="container-fluid floriva-navbar__inner">
-          <Link onClick={usteGit} className="navbar-brand fw-bolder fs-2 nav__link" to="/">
-            <i className="ri-leaf-line nav__logo-icon" aria-hidden="true" /> Floriva
+    <header>
+      <nav ref={navRef} className="floriva-navbar" aria-label="Ana gezinme" onKeyDown={escape}>
+        <div className="floriva-navbar__inner">
+          <Link onClick={usteGit} className="floriva-navbar__brand" to="/">
+            <img src={process.env.PUBLIC_URL + "/floriva-icon.svg"} alt="" /> Floriva
           </Link>
-          <button ref={toggleRef} type="button" className="navbar-toggler floriva-navbar__icon floriva-navbar__toggle"
+          <button ref={toggleRef} type="button" className="floriva-navbar__icon floriva-navbar__toggle"
             aria-controls="navbarText" aria-expanded={menuAcik} aria-label="Ana menü"
             onClick={() => { setMenuAcik(!menuAcik); setAltMenu(null); }}>
-            <GiHamburgerMenu className="fs-2" aria-hidden="true" />
+            <BsList className="fs-2" aria-hidden="true" />
           </button>
-          <div id="navbarText" className={`collapse navbar-collapse floriva-navbar__collapse${menuAcik ? " show" : ""}`}>
-            <ul className="navbar-nav floriva-navbar__links">
+          <div id="navbarText" className={`floriva-navbar__collapse${menuAcik ? " show" : ""}`}>
+            <ul className="floriva-navbar__links">
               {baglantilar.map(({ ad, yol, id, altMenu: ogeler }) => {
                 if (!ogeler) return (
-                  <li className="nav-item" key={yol}>
-                    <NavLink className="nav-link fw-bold nav__link" to={yol} end={yol === "/"} onClick={usteGit}>{ad}</NavLink>
+                  <li key={yol}>
+                    <NavLink className="floriva-navbar__link" to={yol} end={yol === "/"} onClick={usteGit}>{ad}</NavLink>
                   </li>
                 );
                 const acik = altMenu === id;
                 return (
-                  <li key={id} className="nav-item dropdown" onBlur={(event) => {
+                  <li key={id} onBlur={(event) => {
                     if (acik && !event.currentTarget.contains(event.relatedTarget)) setAltMenu(null);
                   }}>
-                    <button type="button" className="nav-link dropdown-toggle fw-bold nav__link"
+                    <button type="button" className="floriva-navbar__link dropdown-toggle"
                       aria-expanded={acik} aria-controls={`nav-${id}`}
                       onClick={(event) => { altMenuDugmesi.current = event.currentTarget; setAltMenu(acik ? null : id); }}>{ad}</button>
-                    <ul id={`nav-${id}`} className={`dropdown-menu dropdown-menu-xl-end${acik ? " show" : ""}`} hidden={!acik}>
-                      {ogeler.map(([etiket, adres]) => <li key={adres}><Link className="dropdown-item" to={adres}>{etiket}</Link></li>)}
+                    <ul id={`nav-${id}`} className="floriva-navbar__submenu" hidden={!acik}>
+                      {ogeler.map(([etiket, adres]) => <li key={adres}><Link to={adres}>{etiket}</Link></li>)}
                     </ul>
                   </li>
                 );
@@ -116,20 +114,20 @@ export default function Navbar({ gizli }) {
             </ul>
             <div className="floriva-navbar__account">
               {isAuth && loginUser.role === "admin" ? (
-                <Link to="/admin" aria-label="Yönetim Paneli" className="btn floriva-navbar__admin">
-                  <BiUserCircle className="fs-2" aria-hidden="true" />
+                <Link to="/admin" aria-label="Yönetim Paneli" className="floriva-navbar__admin">
+                  <BsPersonCircle className="fs-2" aria-hidden="true" />
                 </Link>
               ) : isAuth ? <KullaniciHesabi /> : (
-                <Link to="/loginPage" className="fw-bold nav__link floriva-navbar__login">Giriş Yap</Link>
+                <Link to="/loginPage" className="floriva-navbar__login">Giriş Yap</Link>
               )}
             </div>
           </div>
           {(isAuth || sepetteUrunVar) && (
-            <Link to="/cart" aria-label="Sepetim" className="nav__link floriva-navbar__icon floriva-navbar__cart">
+            <Link to="/cart" aria-label="Sepetim" className="floriva-navbar__icon floriva-navbar__cart">
               <BsCartFill className="fs-3" aria-hidden="true" />
             </Link>
           )}
-          <button className="floriva-navbar__icon floriva-navbar__theme change-theme" type="button"
+          <button className="floriva-navbar__icon floriva-navbar__theme" type="button"
             aria-label={dark ? "Açık temaya geç" : "Koyu temaya geç"} onClick={() => setDark(!dark)}>
             <i className={dark ? "ri-sun-line" : "ri-moon-line"} aria-hidden="true" />
           </button>

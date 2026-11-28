@@ -1,6 +1,6 @@
 import React from "react";
 import BakimRehberiDuzeni, { BakimBolumu, BakimKartlari } from "./BakimRehberiDuzeni";
-import sukulent from "./img/saksibitkileri/sukulent-aranzmani.png";
+import sukulent from "./img/saksibitkileri/sukulent-aranzmani.webp";
 
 const mevsimler = [
   {

@@ -4,7 +4,7 @@ import FlorivaSayfa from "./FlorivaSayfa";
 import { useSelector } from "react-redux";
 import { katalogSonucu, katalogUrunleri } from "./demoKatalog";
 import { tlFiyati } from "./urunSunumu";
-import aranjman from "./img/saksibitkileri/sukulent-aranzmani.png";
+import aranjman from "./img/saksibitkileri/sukulent-aranzmani.webp";
 
 export default function SukulentKaktus() {
   const sukulentKaktusUrunleri = katalogSonucu(useSelector(katalogUrunleri), ["succulents"]);

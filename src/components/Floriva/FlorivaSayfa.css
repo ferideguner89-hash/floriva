@@ -64,3 +64,14 @@
   border-radius: inherit;
   background: var(--first-color);
 }
+
+.floriva-about .floriva-panel {
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.floriva-about article.floriva-panel {
+  border-block-start: 1px solid var(--line);
+}
+.floriva-about .floriva-sayfa__gorsel { background: transparent; }

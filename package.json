@@ -1,6 +1,7 @@
 {
   "name": "floriva",
   "version": "0.1.0",
+  "homepage": "https://ferideguner89-hash.github.io/floriva",
   "private": true,
   "dependencies": {
     "@emotion/react": "^11.11.1",

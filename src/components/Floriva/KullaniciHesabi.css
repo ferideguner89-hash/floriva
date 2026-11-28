@@ -15,3 +15,8 @@
 .floriva-hesap__siparis-basligi {
   scroll-margin-block-start: calc(var(--hesap-navbar-height, 0px) + var(--hesap-ust-bosluk));
 }
+
+.account-summary { inline-size: min(100vw, 22rem); padding: 1rem; }
+.account-summary dl { margin-block: 0 1rem; }
+.account-summary dt { color: var(--title-color); }
+.account-summary dd { overflow-wrap: anywhere; }

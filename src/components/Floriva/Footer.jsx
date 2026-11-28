@@ -15,15 +15,15 @@ export default function Footer() {
   const tasarimciAdi = tasarimci && tasarimci !== "AD SOYAD" ? tasarimci : "Feride Güner";
 
   return (
-    <footer className="footer section">
-      <div className="footer__container container grid">
-        <div className="footer__content">
-          <Link to="/" className="footer__logo"><i className="ri-leaf-line footer__logo-icon" aria-hidden="true" /> Floriva</Link>
-          <p className="footer__information">Çiçek ve bitki koleksiyonları ile evde bakım rehberleri bir arada.</p>
+    <footer className="floriva-footer section">
+      <div className="floriva-footer__columns container">
+        <div>
+          <Link to="/" className="floriva-footer__brand"><i className="ri-leaf-line" aria-hidden="true" /> Floriva</Link>
+          <p>Çiçek ve bitki koleksiyonları ile evde bakım rehberleri bir arada.</p>
           {hesaplar.length > 0 && (
             <>
-              <h2 className="footer__title mt-3">Sosyal medya</h2>
-              <ul className="footer__social list-unstyled mb-0">
+              <h2 className="mt-3">Sosyal medya</h2>
+              <ul className="floriva-footer__social mb-0">
                 {hesaplar.map(({ ad, url }) => {
                   const Ikon = sosyalIkonlar[ad];
                   const icerik = <>{Ikon && <Ikon aria-hidden="true" />}{ad}</>;
@@ -33,17 +33,17 @@ export default function Footer() {
             </>
           )}
         </div>
-        <div className="footer__content">
-          <h2 className="footer__title">Floriva</h2>
-          <ul className="footer__data">
-            <li><Link className="footer__information" to="/about">Hakkımızda</Link></li>
-            <li><Link className="footer__information" to="/birimler">Birimlerimiz</Link></li>
-            <li><Link className="footer__information" to="/sayilarla-floriva">Sayılarla Floriva</Link></li>
+        <div>
+          <h2>Floriva</h2>
+          <ul>
+            <li><Link to="/about">Hakkımızda</Link></li>
+            <li><Link to="/birimler">Birimlerimiz</Link></li>
+            <li><Link to="/sayilarla-floriva">Sayılarla Floriva</Link></li>
           </ul>
         </div>
-        <div className="footer__content">
-          <h2 className="footer__title">Bize Ulaşın</h2>
-          <address className="footer__information footer__address">
+        <div>
+          <h2>Bize Ulaşın</h2>
+          <address>
             <dl className="mb-0">
               <dt>{adresEtiketi}</dt>
               <dd>{adres}</dd>
@@ -57,13 +57,13 @@ export default function Footer() {
               </>}
             </dl>
           </address>
-          <ul className="footer__data">
-            <li><Link className="footer__information" to="/contact">İletişim</Link></li>
-            <li><Link className="footer__information" to="/duyurular">Duyurular ve Kampanyalar</Link></li>
+          <ul>
+            <li><Link to="/contact">İletişim</Link></li>
+            <li><Link to="/duyurular">Duyurular ve Kampanyalar</Link></li>
           </ul>
         </div>
       </div>
-      <div className="footer__copy">
+      <div className="floriva-footer__signoff container">
         <p className="mb-1 fw-bold">© 2026 Floriva</p>
         {demo && <p className="mb-1">Floriva bir eğitim projesidir. Konum ve iletişim bilgileri örnek amaçlıdır.</p>}
         <p className="mb-0">Tasarım ve Geliştirme: {tasarimciAdi}</p>

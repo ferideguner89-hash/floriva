@@ -1,7 +1,7 @@
-import gul from "./img/cicekbuketleri/güll.png";
-import papatya from "./img/cicekbuketleri/papatya.png";
-import lale from "./img/cicekbuketleri/lale.png";
-import lilyum from "./img/cicekbuketleri/lilyum.png";
+import gul from "./img/cicekbuketleri/gul.webp";
+import papatya from "./img/cicekbuketleri/papatya.webp";
+import lale from "./img/cicekbuketleri/lale.webp";
+import lilyum from "./img/cicekbuketleri/lilyum.webp";
 
 export const buketler = [
   {

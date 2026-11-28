@@ -1,14 +1,10 @@
 import * as React from "react";
-import Box from "@mui/material/Box";
 import Drawer from "@mui/material/Drawer";
 import Button from "@mui/material/Button";
-import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
 import { etkinDemoHesabi } from "../../Redux/AuthRouter/reducer";
-import ListItemText from "@mui/material/ListItemText";
 import { useDispatch, useSelector } from 'react-redux';
 import Cikis from "./Cikis"
-import {BiUserCircle} from "react-icons/bi"
+import { BsPersonCircle } from "react-icons/bs";
 import { Link, useLocation } from "react-router-dom";
 import Siparislerim from "./Siparislerim";
 import { ticaretiYenile } from "../../Redux/siparis";
@@ -40,11 +36,11 @@ export default function KullaniciHesabi({ profilePage = false }) {
     const profile = profileRef.current;
     const navbar = document.querySelector(".floriva-navbar");
     if (!profile || !navbar) return;
-    const toggle = navbar.querySelector(".navbar-toggler");
+    const toggle = navbar.querySelector(".floriva-navbar__toggle");
 
     function updateNavbarOffset() {
-      // An expanded mobile menu overlays the page without shifting its content.
-      if (toggle?.getClientRects().length && navbar.querySelector(".navbar-collapse:is(.show, .collapsing)")) return;
+      // Keep the collapsed navigation height while the mobile menu is open.
+      if (toggle?.getClientRects().length && navbar.querySelector(".floriva-navbar__collapse.show")) return;
       profile.style.setProperty("--hesap-navbar-height", `${navbar.offsetHeight}px`);
     }
 
@@ -57,15 +53,11 @@ export default function KullaniciHesabi({ profilePage = false }) {
   if (!hesap) return null;
 
   const list = (
-    <Box sx={{ width: 350, maxWidth: "100%" }}>
-      <List aria-label="Hesap bilgileri">
-        <ListItem sx={{ px: 2, py: 1 }}>
-          <ListItemText primary={<h5 className="m-0">Ad: {hesap.name}</h5>} disableTypography />
-        </ListItem>
-        <ListItem sx={{ px: 2, py: 1 }}>
-          <ListItemText primary={<h5>E-posta: {hesap.email}</h5>} disableTypography />
-        </ListItem>
-      </List>
+    <div className="account-summary">
+      <dl aria-label="Hesap bilgileri">
+        <dt>Ad</dt><dd>{hesap.name}</dd>
+        <dt>E-posta</dt><dd>{hesap.email}</dd>
+      </dl>
       {!profilePage && musteri && (
         <Link className="ms-4" to="/user#siparislerim" onClick={(event) => {
           if (event.button === 0 && !event.metaKey && !event.altKey && !event.ctrlKey && !event.shiftKey) {
@@ -74,7 +66,7 @@ export default function KullaniciHesabi({ profilePage = false }) {
         }}>Siparişlerim</Link>
       )}
       <Cikis />
-    </Box>
+    </div>
   );
   if (profilePage) {
     return (
@@ -90,7 +82,7 @@ export default function KullaniciHesabi({ profilePage = false }) {
     <div>
       <Button
         ref={menuDugmesi}
-        className="btn btn-2 fw-bold  mx-lg-0"
+        className="floriva-navbar__icon"
         aria-label="Hesap menüsü"
         aria-expanded={drawerOpen}
         aria-controls={drawerOpen ? drawerId : undefined}
@@ -100,7 +92,7 @@ export default function KullaniciHesabi({ profilePage = false }) {
           setDrawerOpen(true);
         }}
       >
-        <BiUserCircle className="fs-2" style={{color:"rgb(62,101,83)"}}/>
+        <BsPersonCircle className="fs-4" aria-hidden="true"/>
       </Button>
       <Drawer
         anchor="right"

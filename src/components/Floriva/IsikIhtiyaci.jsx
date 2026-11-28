@@ -1,6 +1,6 @@
 import React from "react";
 import BakimRehberiDuzeni, { BakimBolumu, BakimKartlari } from "./BakimRehberiDuzeni";
-import monstera from "./img/saksibitkileri/monstera.png";
+import monstera from "./img/saksibitkileri/monstera.webp";
 
 const isikKartlari = [
   {

@@ -1,17 +1,8 @@
-import React from 'react'
-
-
-export default function DashCard({text,data,comp,bg}) {
+export default function DashCard({ text, data, comp }) {
   return (
-    <div className='shadow rounded d-flex justify-content-between align-items-center'  style={{width:"20%", minWidth:"min(100%, 11rem)", minHeight:"120px",background:bg}}>
-    <span className='ms-4 mt-2'>
-        <h4 className='text-center text-white' >{data}</h4>
-        <p className='text-center fw-bold text-white' >{text}</p>
-    </span>
-    <span className='me-4'>
-   {comp}
-    </span>
-</div>
-   
-  )
+    <dl className="admin-metric mb-0">
+      <dt><span aria-hidden="true">{comp}</span>{text}</dt>
+      <dd>{data}</dd>
+    </dl>
+  );
 }

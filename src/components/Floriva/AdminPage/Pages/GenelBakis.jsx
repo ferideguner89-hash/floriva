@@ -23,21 +23,21 @@ export default function GenelBakis() {
   return (
     <section>
       <h1>Genel Bakış</h1>
-      <div className="my-4 d-flex flex-wrap gap-3 justify-content-center">
-        <DashCard text="Toplam Sipariş" data={siparisSayisi} bg={kartRengi} comp={<BsCartCheckFill className="fs-2 text-white" aria-hidden="true" />} />
-        <DashCard text="Bekleyen Sipariş" data={bekleyen} bg={kartRengi} comp={<FaClock className="fs-2 text-white" aria-hidden="true" />} />
-        <DashCard text="Sipariş Tutarı (İptal Hariç)" data={tlFiyati(toplam)} bg={kartRengi} comp={<BsCashCoin className="fs-2 text-white" aria-hidden="true" />} />
-        <DashCard text="Toplam Stok Adedi" data={toplamStok} bg={kartRengi} comp={<FaBoxes className="fs-2 text-white" aria-hidden="true" />} />
+      <div className="admin-metrics">
+        <DashCard text="Toplam Sipariş" data={siparisSayisi} comp={<BsCartCheckFill aria-hidden="true" />} />
+        <DashCard text="Bekleyen Sipariş" data={bekleyen} comp={<FaClock aria-hidden="true" />} />
+        <DashCard text="Sipariş Tutarı (İptal Hariç)" data={tlFiyati(toplam)} comp={<BsCashCoin aria-hidden="true" />} />
+        <DashCard text="Toplam Stok Adedi" data={toplamStok} comp={<FaBoxes aria-hidden="true" />} />
       </div>
       <div className="row g-3">
         <div className="col-md-6">
-          <section className="shadow rounded p-3 h-100">
+          <section className="admin-chart">
             <h2 className="h5">Kategoriye Göre Stok</h2>
             <FlorivaGrafigi tur="cubuk" satirlar={kategoriStoklari} olcum="stok" baslik="Kategoriye göre stok adedi" renkler={grafikRenkleri} kenarRengi={kartRengi} />
           </section>
         </div>
         <div className="col-md-6">
-          <section className="shadow rounded p-3 h-100">
+          <section className="admin-chart">
             <h2 className="h5">Sipariş Durumları</h2>
             {!siparisSayisi && <p>Henüz sipariş kaydı yok.</p>}
             <FlorivaGrafigi tur="cubuk" satirlar={durumlar} baslik="Duruma göre sipariş sayısı" renkler={grafikRenkleri} kenarRengi={kartRengi} />
@@ -45,7 +45,7 @@ export default function GenelBakis() {
         </div>
         {aylar.length > 0 && (
           <div className="col-12">
-            <section className="shadow rounded p-3">
+            <section className="admin-chart">
               <h2 className="h5">Aylık Sipariş Tutarı</h2>
               <FlorivaGrafigi tur="cizgi" satirlar={aylar} olcum="tutar" baslik="Aylık sipariş tutarı (TL, iptal hariç)" renkler={[kartRengi]} kenarRengi={kartRengi} />
             </section>

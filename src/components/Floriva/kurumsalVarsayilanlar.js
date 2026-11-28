@@ -1,4 +1,4 @@
-import bitkiler from "./img/about.png";
+import bitkiler from "./img/about-cutout.webp";
 import { florivaIletisim } from "./florivaIletisim";
 
 export const kurumsalVarsayilanlar = {

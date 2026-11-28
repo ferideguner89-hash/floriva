@@ -1,10 +1,8 @@
 import React from "react";
-import styled from "styled-components";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { katalogKategorileri, katalogSonucu, katalogUrunleri, sayfaBoyutu } from "./demoKatalog";
-import { tlFiyati } from "./urunSunumu";
-import SepeteEkle from "./SepeteEkle";
+import BitkiKarti from "./BitkiKarti";
 
 export default function UrunKarti() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -40,16 +38,16 @@ export default function UrunKarti() {
   }
 
   return (
-    <DIV>
-      <div className="container mt-5 pt-2">
+    <div className="catalog-layout">
+      <div className="container">
+        <h1>Ürün kataloğu</h1>
         <div className="d-lg-none">
-          <div className="mt-5 d-flex justify-content-center flex-wrap gap-3">
+          <div className="d-flex flex-wrap gap-2 mb-3">
             <select
               aria-label="Kategori filtresi"
               value={category.length > 1 ? "multiple" : category[0] || ""}
               onChange={(event) => filtreleriGuncelle(event.target.value ? [event.target.value] : [], order)}
               className="px-2 option"
-              style={{ height: "40px", background: "transparent" }}
             >
               <option value="">Tüm kategoriler</option>
               {category.length > 1 && <option value="multiple" disabled>Birden fazla kategori</option>}
@@ -60,7 +58,6 @@ export default function UrunKarti() {
               value={order}
               onChange={(event) => filtreleriGuncelle(category, event.target.value)}
               className="px-2 option"
-              style={{ height: "40px", background: "transparent" }}
             >
               <option value="">Fiyat</option>
               <option value="asc">Artan</option>
@@ -69,33 +66,32 @@ export default function UrunKarti() {
           </div>
         </div>
 
-        <div className="row">
-          <div className="col-lg-2 d-none d-lg-grid mt-5 filter_part">
+        <div className="catalog-columns">
+          <aside className="catalog-filters d-none d-lg-block" aria-label="Katalog filtreleri">
             <div>
-              <div>
-                <h3 className="mt-5 pt-5 ">Kategori</h3>
-                {katalogKategorileri.map(({ id, ad }, index) => (
-                  <span className={`d-flex p-0 m-0 ${index === 0 ? "mt-4" : ""}`} key={id}>
+              <fieldset>
+                <legend>Kategori</legend>
+                {katalogKategorileri.map(({ id, ad }) => (
+                  <span className="catalog-choice" key={id}>
                     <input
                       id={`katalog-${id}`}
                       type="checkbox"
-                      className="p-0 m-0"
-                      checked={category.includes(id)}
+                                            checked={category.includes(id)}
                       onChange={(event) => filtreleriGuncelle(
                         event.target.checked ? [...category, id] : category.filter((item) => item !== id),
                         order
                       )}
                     />
-                    <label className="p-0 m-0 ms-3" htmlFor={`katalog-${id}`}>{ad}</label>
+                    <label htmlFor={`katalog-${id}`}>{ad}</label>
                   </span>
                 ))}
-              </div>
-              <div>
-                <h3 className="mt-5 ">Fiyat</h3>
+              </fieldset>
+              <fieldset>
+                <legend>Fiyat</legend>
                 {[["asc", "Artan"], ["desc", "Azalan"]].map(([value, label]) => (
                   <React.Fragment key={value}>
                     <input
-                      className="form-check-input bg me-2"
+                      className="form-check-input me-2"
                       id={`sort-${value}`}
                       data-testid={`sort-${value}`}
                       type="radio"
@@ -107,27 +103,19 @@ export default function UrunKarti() {
                     <br />
                   </React.Fragment>
                 ))}
-              </div>
+              </fieldset>
             </div>
-          </div>
-          <div className="col-lg-9">
+          </aside>
+          <div className="catalog-results">
             <div>
               <section className="product" id="products">
                 <p className="mt-3 mb-0">Gösterilen fiyatlar örnektir.</p>
                 {data.length === 0 ? (
                   <p role="status" className="mt-4">Seçilen kategorilerde ürün bulunamadı.</p>
                 ) : (
-                  <div className="product__container grid">
+                  <div className="plant-grid">
                     {data.map((urun) => (
-                      <article className="product__card" key={urun.slug}>
-                        <div className="product__circle"></div>
-                        <img src={urun.gorsel} alt="" className="product__img" />
-                        <h3 className="product__title">
-                          <Link to={`/urun/${urun.slug}`} aria-label={`${urun.ad} ürününü incele`} style={{ color: "inherit" }}>{urun.ad}</Link>
-                        </h3>
-                        <span className="product__price">{tlFiyati(urun.fiyat)}</span>
-                        <SepeteEkle urun={urun} compact />
-                      </article>
+                      <BitkiKarti key={urun.slug} urun={urun} />
                     ))}
                   </div>
                 )}
@@ -164,135 +152,6 @@ export default function UrunKarti() {
           </div>
         </div>
       </div>
-    </DIV>
+    </div>
   );
 }
-
-const DIV = styled.div`
-  .filter_part {
-    /* position: fixed; */
-    top: 80px;
-  }
-
-  .option {
-    color: var(--first-color);
-    border: 1px solid var(--first-color);
-  }
-  .col-md-10 {
-    margin-left: 220px;
-  }
-
-  .product__description {
-    text-align: center;
-  }
-
-  .product__container {
-    padding: 3rem 0;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2.5rem 3rem;
-  }
-
-  .product__card {
-    display: grid;
-    position: relative;
-  }
-
-  .product__img {
-    position: relative;
-    /* width: 100px; */
-    height: 220px;
-    justify-self: center;
-    margin-bottom: var(--mb-0-75);
-    transition: 0.3s;
-  }
-
-  .product__title,
-  .product__price {
-    font-size: var(--small-font-size);
-    font-weight: var(--font-semi-bold);
-    color: var(--title-color);
-  }
-
-  .product__title {
-    margin-bottom: 0.25rem;
-  }
-
-  .product__button {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    background-color: var(--first-color);
-    color: #fff;
-    padding: 0.25rem;
-    border-radius: 0.35rem;
-    font-size: 1.15rem;
-  }
-
-  .product__button:hover {
-    background-color: var(--first-color-alt);
-  }
-
-  .product__circle {
-    width: 90px;
-    height: 90px;
-    background-color: var(--first-color-lighten);
-    border-radius: 50%;
-    position: absolute;
-    top: 18%;
-    left: 5%;
-  }
-
-  .product__card:hover .product__img {
-    transform: translateY(-0.5rem);
-  }
-
-  @media screen and (max-width: 320px) {
-    .product__container {
-      grid-template-columns: 0.6fr;
-      justify-content: center;
-    }
-    .col-md-10 {
-      margin-left: 0px;
-    }
-  }
-
-  @media screen and (min-width: 576px) {
-    .product__description {
-      padding: 0 4rem;
-    }
-    .product__container {
-      grid-template-columns: repeat(2, 170px);
-      justify-content: center;
-      column-gap: 5rem;
-    }
-    .col-md-10 {
-      margin-left: 0px;
-    }
-  }
-
-  /* For large devices */
-  @media screen and (min-width: 992px) {
-    .product__description {
-      padding: 0 16rem;
-    }
-    .product__container {
-      padding: 4rem 0;
-      grid-template-columns: repeat(3, 185px);
-      gap: 4rem 6rem;
-    }
-    .product__img {
-      width: 160px;
-    }
-    .product__circle {
-      width: 110px;
-      height: 110px;
-    }
-    .product__title,
-    .product__price {
-      font-size: var(--normal-font-size);
-    }
-    .col-md-10 {
-      margin-left: 150px;
-    }
-  }
-`;

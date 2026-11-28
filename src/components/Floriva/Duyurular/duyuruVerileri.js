@@ -1,5 +1,5 @@
-import lale from "../img/cicekbuketleri/lale.png";
-import sukulent from "../img/saksibitkileri/sukulent-aranzmani.png";
+import lale from "../img/cicekbuketleri/lale.webp";
+import sukulent from "../img/saksibitkileri/sukulent-aranzmani.webp";
 
 // ekler öğeleri: { ad: "Bakım rehberi", tur: "PDF" veya "Word", url: "…" }
 export const duyurular = [

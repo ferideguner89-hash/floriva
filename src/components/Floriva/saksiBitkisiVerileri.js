@@ -1,9 +1,9 @@
-import beyazOrkide from "./img/saksibitkileri/beyaz-orkide..png";
-import monstera from "./img/saksibitkileri/monstera.png";
-import barisCicegi from "./img/saksibitkileri/baris-cicegi.png";
-import pasaKilici from "./img/saksibitkileri/pasa-kilici.png";
-import kaucukBitkisi from "./img/saksibitkileri/kaucuk-bitkisi.png";
-import sukulentAranjmani from "./img/saksibitkileri/sukulent-aranzmani.png";
+import beyazOrkide from "./img/saksibitkileri/beyaz-orkide.webp";
+import monstera from "./img/saksibitkileri/monstera.webp";
+import barisCicegi from "./img/saksibitkileri/baris-cicegi.webp";
+import pasaKilici from "./img/saksibitkileri/pasa-kilici.webp";
+import kaucukBitkisi from "./img/saksibitkileri/kaucuk-bitkisi.webp";
+import sukulentAranjmani from "./img/saksibitkileri/sukulent-aranzmani.webp";
 
 export const bitkiler = [
   {

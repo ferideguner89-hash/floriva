@@ -1,6 +1,6 @@
 import React from "react";
 import BakimRehberiDuzeni, { BakimBolumu, BakimKartlari } from "./BakimRehberiDuzeni";
-import orkide from "./img/saksibitkileri/beyaz-orkide..png";
+import orkide from "./img/saksibitkileri/beyaz-orkide.webp";
 
 const sulamaKartlari = [
   {
