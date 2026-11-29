@@ -111,14 +111,16 @@ npm start
 
 Uygulama [GitHub Pages üzerinde yayındadır](https://ferideguner89-hash.github.io/floriva/). `main` dalına gönderilen değişiklikler GitHub Actions workflow'u ile derlenip dağıtılır.
 
-## Kaynaklar ve lisanslar
+## Şablon ve Kaynaklar
 
-Floriva'nın başlangıcında Ankit Kumar'ın [Gardenium](https://github.com/ankitsimari/Gardenium) kaynak uygulaması ve Git geçmişi projeye aktarıldı; başlangıç kaynak sürümü `769f6ab` idi. [Gardenium commit geçmişi](https://github.com/ankitsimari/Gardenium/commits/master/) aktarımı ve katkıda bulunanları gösterir. Arayüzde ayrıca [Bedimcode Responsive Plants Website](https://github.com/bedimcode/responsive-plants-website) atfı korunur.
+Floriva projesi için Gardenium responsive tasarımı başlangıç şablonu olarak seçilmiştir. Arayüz, kurumsal kimlik, sayfa içerikleri, ürün yönetimi, duyuru sistemi ve yönetim paneli proje gereksinimlerine göre yeniden geliştirilmiştir.
 
-İncelenen kaynak deposu README ve dosya listelerinde Gardenium veya Bedimcode şablonunun yeniden dağıtımına izin veren bir lisans kaydı doğrulanamadı. Atıflar gerçek geliştirme geçmişini belirtir; eski kaynak ve commit'lerin izin durumu değişmez. Güncel Floriva sayfa tasarımları proje için geliştirildi. Ayrıntılar: [üçüncü taraf kaynakları ve lisansları](./docs/UCUNCU-TARAF-LISANSLARI.md) ve [MIT lisans taslağı](./docs/MIT-LISANS-TASLAGI.md).
+- **Seçilen şablon:** [Gardenium](https://github.com/ankitsimari/Gardenium)
+- **Bitki fotoğrafları:** [Pexels](https://www.pexels.com/)
 
-Uygulamadaki 18 fotoğrafın kaynak ve kullanım bilgileri [görsel kaynakları belgesinde](./docs/GORSEL-KAYNAKLARI.md) yer alır. Görsel kaynakları arasında Pexels fotoğrafları bulunur.
+Başlangıçtaki kaynak uygulama aktarımı, ilişkili Bedimcode tasarım atfı ve doğrulanamayan yeniden dağıtım izinleri kaynak dokümantasyonunda açıklanmıştır.
 
+[Kaynaklar ve lisanslar](./docs/UCUNCU-TARAF-LISANSLARI.md) · [Görsel kaynakları](./docs/GORSEL-KAYNAKLARI.md)
 ## Tasarım ve geliştirme
 
 **Feride Güner** · Kocaeli Üniversitesi · Bilişim Sistemleri Mühendisliği · TBL303 Web Tasarımı
