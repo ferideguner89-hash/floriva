@@ -1,4 +1,7 @@
 import bitkiler from "./img/about-cutout.webp";
+import sulamaGorsel from "./img/saksibitkileri/beyaz-orkide.webp";
+import isikGorsel from "./img/saksibitkileri/monstera.webp";
+import mevsimGorsel from "./img/saksibitkileri/sukulent-aranzmani.webp";
 import { florivaIletisim } from "./florivaIletisim";
 
 export const kurumsalVarsayilanlar = {
@@ -48,6 +51,24 @@ export const kurumsalVarsayilanlar = {
       { id: "bitki-danismanlik", baslik: "Bitki Bakım ve Danışmanlık", ikon: "ri-plant-line", metin: "Işık ve sulama koşullarına göre bitki seçimini kolaylaştırır. Mevsimsel bakım, toprak nemi ve yerleşim konusunda rehberler hazırlar." },
       { id: "musteri-iliskileri", baslik: "Müşteri İlişkileri", ikon: "ri-chat-3-line", metin: "Ürün bilgileri ve bakım rehberleriyle ilgili soru, şikâyet ve öneriler için ayrılan iletişim alanıdır." },
     ],
+  },
+  bakimSulama: {
+    baslik: "Sulama Rehberi",
+    aciklama: "Bitkilerin sağlıklı gelişebilmesi için doğru sulama sıklığı ve yöntemleri önemlidir.",
+    metin: "Farklı bitki türleri için temel sulama önerileri. Sulama sıklığı mevsime, toprak nemine, ışığa, sıcaklığa ve saksının yapısına bağlıdır. Sabit bir takvim yerine toprağın ve bitkinin durumunu izleyin.",
+    gorsel: sulamaGorsel,
+  },
+  bakimIsik: {
+    baslik: "Işık İhtiyacı",
+    aciklama: "Her bitkinin ihtiyaç duyduğu ışık miktarı farklıdır. Doğru ışık koşulları sağlıklı gelişimi destekler.",
+    metin: "Doğrudan güneş ışığı, dolaylı ışık ve düşük ışık koşullarına uygun bitkiler hakkında bilgiler. Konumu değerlendirirken ışığın gücüne ve gün boyunca ne kadar sürdüğüne bakın.",
+    gorsel: isikGorsel,
+  },
+  bakimMevsim: {
+    baslik: "Mevsimsel Bakım",
+    aciklama: "Bitkilerin bakım ihtiyaçları mevsimlere göre değişebilir. Sulama, ışık ve gübreleme düzenini mevsime göre ayarlayın.",
+    metin: "İlkbahar, yaz, sonbahar ve kış dönemlerinde bitkilerinize nasıl bakım yapabileceğinize dair temel bilgiler.",
+    gorsel: mevsimGorsel,
   },
   iletisim: {
     baslik: "İletişim",

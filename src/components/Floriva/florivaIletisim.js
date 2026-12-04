@@ -8,9 +8,9 @@ export const florivaIletisim = {
   telefon: "+90 (000) 000 00 00",
   musteriIliskileriEposta: "iletisim@floriva.example",
   sosyalMedya: [
-    { ad: "Instagram", url: "" },
-    { ad: "Facebook", url: "" },
-    { ad: "Pinterest", url: "" },
+    { ad: "Instagram", url: "https://www.instagram.com/" },
+    { ad: "Facebook", url: "https://www.facebook.com/" },
+    { ad: "Pinterest", url: "https://www.pinterest.com/" },
   ],
   tasarimci: "AD SOYAD",
 };

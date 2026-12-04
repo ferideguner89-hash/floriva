@@ -9,6 +9,7 @@ import "./Navbar.css";
 const baglantilar = [
   { ad: "Ana Sayfa", yol: "/" },
   { ad: "Ürünlerimiz", id: "urunler", altMenu: [
+    ["Tüm Ürünler", "/products"],
     ["Saksı Bitkileri", "/saksi-bitkileri"],
     ["Çiçek Buketleri", "/cicek-buketleri"],
     ["Sukulent & Kaktüsler", "/sukulent-kaktus"],
@@ -18,8 +19,12 @@ const baglantilar = [
     ["Işık İhtiyacı", "/isik-ihtiyaci"],
     ["Mevsimsel Bakım", "/mevsimsel-bakim"],
   ] },
-  { ad: "Hakkımızda", yol: "/about" },
-  { ad: "Misyon & Vizyon", yol: "/mission-vision" },
+  { ad: "Floriva", id: "kurumsal", altMenu: [
+    ["Hakkımızda", "/about"],
+    ["Misyon & Vizyon", "/mission-vision"],
+    ["Sayılarla Floriva", "/sayilarla-floriva"],
+    ["Duyurular ve Kampanyalar", "/duyurular"],
+  ] },
   { ad: "Bağış Yap", yol: "/donation" },
   { ad: "İletişim", yol: "/contact" },
   { ad: "Birimlerimiz", id: "birimler", altMenu: [

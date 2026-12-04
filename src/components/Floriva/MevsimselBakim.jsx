@@ -1,6 +1,8 @@
 import React from "react";
+import { useSelector } from "react-redux";
+import { kurumsalSayfa } from "../../Redux/kurumsalIcerik";
+import { useDosyaUrl } from "./Duyurular/duyuruDosyalari";
 import BakimRehberiDuzeni, { BakimBolumu, BakimKartlari } from "./BakimRehberiDuzeni";
-import sukulent from "./img/saksibitkileri/sukulent-aranzmani.webp";
 
 const mevsimler = [
   {
@@ -65,15 +67,17 @@ const mevsimKartlari = mevsimler.map(({ baslik, ikon, oneriler }) => ({
 }));
 
 export default function MevsimselBakim() {
+  const sayfa = useSelector(kurumsalSayfa("bakimMevsim"));
+  const gorsel = useDosyaUrl(sayfa.yuklenenGorsel?.blob, sayfa.gorsel) ?? sayfa.gorsel;
   return (
     <BakimRehberiDuzeni
-      baslik="Mevsimsel Bakım"
-      gorsel={sukulent}
+      baslik={sayfa.baslik}
+      gorsel={gorsel}
       alt="Aynı saksıda farklı yaprak biçimlerine sahip sukulentler"
       giris={
         <>
-          <p>Bitkilerin bakım ihtiyaçları mevsimlere göre değişiklik gösterebilir. Sulama, ışık ve gübreleme düzenini mevsime uygun şekilde ayarlamak bitkilerin sağlıklı kalmasına yardımcı olur.</p>
-          <p className="mb-0">Bu bölümde ilkbahar, yaz, sonbahar ve kış dönemlerinde bitkilerinize nasıl bakım yapmanız gerektiği hakkında temel bilgiler bulabilirsiniz.</p>
+          <p>{sayfa.aciklama}</p>
+          <p className="mb-0">{sayfa.metin}</p>
         </>
       }
     >

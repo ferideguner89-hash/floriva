@@ -1,6 +1,8 @@
 import React from "react";
+import { useSelector } from "react-redux";
+import { kurumsalSayfa } from "../../Redux/kurumsalIcerik";
+import { useDosyaUrl } from "./Duyurular/duyuruDosyalari";
 import BakimRehberiDuzeni, { BakimBolumu, BakimKartlari } from "./BakimRehberiDuzeni";
-import orkide from "./img/saksibitkileri/beyaz-orkide.webp";
 
 const sulamaKartlari = [
   {
@@ -49,15 +51,17 @@ const belirtiler = [
 ];
 
 export default function SulamaRehberi() {
+  const sayfa = useSelector(kurumsalSayfa("bakimSulama"));
+  const gorsel = useDosyaUrl(sayfa.yuklenenGorsel?.blob, sayfa.gorsel) ?? sayfa.gorsel;
   return (
     <BakimRehberiDuzeni
-      baslik="Sulama Rehberi"
-      gorsel={orkide}
+      baslik={sayfa.baslik}
+      gorsel={gorsel}
       alt="Saksıda beyaz orkide"
       giris={
         <>
-          <p>Bitkilerin sağlıklı gelişebilmesi için doğru sulama sıklığı ve yöntemleri oldukça önemlidir.</p>
-          <p className="mb-0">Bu bölümde farklı bitki türleri için temel sulama önerilerini bulabilirsiniz.</p>
+          <p>{sayfa.aciklama}</p>
+          <p className="mb-0">{sayfa.metin}</p>
         </>
       }
     >

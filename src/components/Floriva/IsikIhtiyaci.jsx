@@ -1,6 +1,8 @@
 import React from "react";
+import { useSelector } from "react-redux";
+import { kurumsalSayfa } from "../../Redux/kurumsalIcerik";
+import { useDosyaUrl } from "./Duyurular/duyuruDosyalari";
 import BakimRehberiDuzeni, { BakimBolumu, BakimKartlari } from "./BakimRehberiDuzeni";
-import monstera from "./img/saksibitkileri/monstera.webp";
 
 const isikKartlari = [
   {
@@ -34,15 +36,17 @@ const belirtiler = [
 ];
 
 export default function IsikIhtiyaci() {
+  const sayfa = useSelector(kurumsalSayfa("bakimIsik"));
+  const gorsel = useDosyaUrl(sayfa.yuklenenGorsel?.blob, sayfa.gorsel) ?? sayfa.gorsel;
   return (
     <BakimRehberiDuzeni
-      baslik="Işık İhtiyacı"
-      gorsel={monstera}
+      baslik={sayfa.baslik}
+      gorsel={gorsel}
       alt="Yeşil, yarıklı yapraklarıyla saksıda Monstera"
       giris={
         <>
-          <p>Her bitkinin ihtiyaç duyduğu ışık miktarı farklıdır. Doğru ışık koşulları, bitkilerin sağlıklı gelişmesi için önemlidir.</p>
-          <p className="mb-0">Bu bölümde doğrudan güneş ışığı, dolaylı ışık ve düşük ışık koşullarına uygun bitkiler hakkında bilgi bulabilirsiniz.</p>
+          <p>{sayfa.aciklama}</p>
+          <p className="mb-0">{sayfa.metin}</p>
         </>
       }
     >

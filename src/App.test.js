@@ -123,6 +123,17 @@ test("grafikler Floriva satırlarından doğru ölçümü ve grafik türünü ku
   }
 });
 
+test("Sayılarla Floriva grafikleri Redux kataloğundaki ürün ve rehber kayıtlarını kullanır", () => {
+  florivaAc("/sayilarla-floriva");
+  const grafikler = [...document.querySelectorAll('[role="img"][aria-label]')];
+  expect(grafikler).toHaveLength(2);
+  const kategori = grafikler.find((grafik) => grafik.getAttribute("aria-label") === "Kategorilere göre ürün sayısı");
+  const rehber = grafikler.find((grafik) => grafik.getAttribute("aria-label") === "Bakım rehberlerinin konu dağılımı");
+  expect(JSON.parse(kategori.getAttribute("data-seri")).labels).toEqual(["Çiçek Buketleri", "Saksı Bitkileri", "Sukulent ve Kaktüsler"]);
+  expect(JSON.parse(kategori.getAttribute("data-seri")).datasets[0].data.every((adet) => adet > 0)).toBe(true);
+  expect(JSON.parse(rehber.getAttribute("data-seri")).datasets[0].data).toEqual([1, 1, 1]);
+});
+
 test("demo oturumundaki hesap ve rol eşleşmezse yönetim ekranı açılmaz", () => {
   window.sessionStorage.setItem(demoSessionKey, JSON.stringify({ id: "demo-user", role: "admin" }));
   florivaAc("/admin?bolum=urunler&islem=stok");
@@ -163,6 +174,16 @@ test("mobil menü Escape ve rota değişiminde kapanır", () => {
   expect(menu).toHaveAttribute("aria-expanded", "false");
 });
 
+test("ana menü katalog, duyurular ve istatistik sayfalarına erişim verir", () => {
+  florivaAc("/");
+  const nav = within(screen.getByRole("navigation", { name: "Ana gezinme" }));
+  fireEvent.click(nav.getByRole("button", { name: "Ürünlerimiz" }));
+  expect(nav.getByRole("link", { name: "Tüm Ürünler" })).toHaveAttribute("href", "/products");
+  fireEvent.click(nav.getByRole("button", { name: "Floriva" }));
+  expect(nav.getByRole("link", { name: "Duyurular ve Kampanyalar" })).toHaveAttribute("href", "/duyurular");
+  expect(nav.getByRole("link", { name: "Sayılarla Floriva" })).toHaveAttribute("href", "/sayilarla-floriva");
+});
+
 test("slider başlangıçta en az üç ürün sunar, otomatik ilerler ve görünen ürünü açar", () => {
   jest.useFakeTimers();
   try {
@@ -172,6 +193,8 @@ test("slider başlangıçta en az üç ürün sunar, otomatik ilerler ve görün
     act(() => jest.advanceTimersByTime(5000));
     expect(slider.getByText(/^2 \/ [3-9]/)).toBeInTheDocument();
     const urun = slider.getByRole("heading", { level: 3 }).textContent;
+    expect(slider.getByRole("link", { name: `${urun} ürün detayını aç` })).toHaveAttribute("href", expect.stringMatching(/^\/urun\//));
+    expect(within(slider.getByRole("heading", { level: 3 })).getByRole("link", { name: urun })).toHaveAttribute("href", expect.stringMatching(/^\/urun\//));
     fireEvent.click(slider.getByRole("link", { name: "Ürünü İncele" }));
     expect(screen.getByRole("heading", { level: 1, name: urun })).toBeInTheDocument();
   } finally {
@@ -188,12 +211,12 @@ test("bilinmeyen sayfa ortak header ve footer ile 404 ekranını açar", () => {
   expect(screen.getByRole("heading", { level: 1, name: /Güzel Bitkiler/ })).toBeInTheDocument();
 });
 
-test("kurumsal editör beş sayfanın varsayılan içeriklerini gösterir ve taslağı geri alır", async () => {
+test("kurumsal editör sayfaların varsayılan içeriklerini gösterir ve taslağı geri alır", async () => {
   adminOturumu();
   florivaAc("/admin");
   fireEvent.click(screen.getByRole("button", { name: "İçerik Yönetimi" }));
   const secim = screen.getByLabelText("Düzenlenecek sayfa");
-  expect(within(secim).getAllByRole("option")).toHaveLength(5);
+  expect(within(secim).getAllByRole("option")).toHaveLength(8);
   expect(await screen.findByLabelText("Başlık")).toHaveValue("Biz kimiz,\nneden Floriva?");
   fireEvent.change(screen.getByLabelText("Başlık"), { target: { value: "Taslak başlık" } });
   fireEvent.click(screen.getByRole("button", { name: "Vazgeç" }));
@@ -203,6 +226,42 @@ test("kurumsal editör beş sayfanın varsayılan içeriklerini gösterir ve tas
     expect(screen.getByLabelText("Başlık")).toHaveValue(baslik);
   }
   expect(screen.getByLabelText("Firma adresi")).toHaveValue(florivaIletisim.adres);
+  for (const [id, baslik] of [["bakimSulama", "Sulama Rehberi"], ["bakimIsik", "Işık İhtiyacı"], ["bakimMevsim", "Mevsimsel Bakım"]]) {
+    fireEvent.change(secim, { target: { value: id } });
+    expect(screen.getByLabelText("Başlık")).toHaveValue(baslik);
+    expect(screen.getByLabelText("Metin")).toBeInTheDocument();
+  }
+});
+
+test("bakım rehberi düzenlemeleri ziyaretçi sayfasına ve sosyal URL'ler güvenli şekilde footer'a yansır", async () => {
+  adminOturumu();
+  const admin = florivaAc("/admin");
+  fireEvent.click(screen.getByRole("button", { name: "İçerik Yönetimi" }));
+  const secim = screen.getByLabelText("Düzenlenecek sayfa");
+  fireEvent.change(secim, { target: { value: "bakimSulama" } });
+  fireEvent.change(await screen.findByLabelText("Başlık"), { target: { value: "Yeni Sulama Başlığı" } });
+  fireEvent.change(screen.getByLabelText("Metin"), { target: { value: "Düzenlenmiş sulama metni." } });
+  fireEvent.click(screen.getByRole("button", { name: "Kaydet" }));
+  await screen.findByText("Sayfa içeriği kaydedildi.");
+  fireEvent.change(secim, { target: { value: "iletisim" } });
+  fireEvent.change(await screen.findByLabelText("Instagram URL"), { target: { value: "http://example.com" } });
+  fireEvent.click(screen.getByRole("button", { name: "Kaydet" }));
+  expect(await screen.findByRole("alert")).toHaveTextContent("https://");
+  fireEvent.change(screen.getByLabelText("Instagram URL"), { target: { value: "https://www.instagram.com/" } });
+  fireEvent.change(screen.getByLabelText("Facebook URL"), { target: { value: "" } });
+  fireEvent.click(screen.getByRole("button", { name: "Kaydet" }));
+  await screen.findByText("Sayfa içeriği kaydedildi.");
+  admin.unmount();
+
+  florivaAc("/sulama-rehberi");
+  expect(await screen.findByRole("heading", { name: "Yeni Sulama Başlığı" })).toBeInTheDocument();
+  expect(screen.getByText("Düzenlenmiş sulama metni.")).toBeInTheDocument();
+  const footer = within(screen.getByRole("contentinfo"));
+  const instagram = footer.getByRole("link", { name: "Instagram" });
+  expect(instagram).toHaveAttribute("href", "https://www.instagram.com/");
+  expect(instagram).toHaveAttribute("target", "_blank");
+  expect(instagram).toHaveAttribute("rel", "noopener noreferrer");
+  expect(footer.queryByText("Facebook")).not.toBeInTheDocument();
 });
 
 test("birim ve iletişim değişiklikleri yenilemede korunur ve yalnızca onaylanan sayfa sıfırlanır", async () => {
@@ -403,9 +462,18 @@ test("örnek adres ve harita aynı konumu gösterir, form örnek alıcıyla tasl
   expect(footer.getByText(konum)).toBeInTheDocument();
   expect(footer.getByText("+90 (000) 000 00 00")).toBeInTheDocument();
   expect(footer.getByText("iletisim@floriva.example")).toBeInTheDocument();
-  expect(footer.getByText(/Floriva bir eğitim projesidir/)).toBeInTheDocument();
-  ["Instagram", "Facebook", "Pinterest"].forEach((ad) => {
-    expect(footer.getByText(ad).closest("a")).toBeNull();
+  expect(footer.queryByText(/Floriva bir eğitim projesidir/)).not.toBeInTheDocument();
+  expect(footer.getByText("© 2026 Floriva")).toBeInTheDocument();
+  expect(footer.getByText(/Tasarım ve Geliştirme: Feride Güner/)).toBeInTheDocument();
+  const sosyalAdresler = {
+    Instagram: "https://www.instagram.com/",
+    Facebook: "https://www.facebook.com/",
+    Pinterest: "https://www.pinterest.com/",
+  };
+  Object.entries(sosyalAdresler).forEach(([ad, url]) => {
+    expect(footer.getByRole("link", { name: ad })).toHaveAttribute("href", url);
+    expect(footer.getByRole("link", { name: ad })).toHaveAttribute("target", "_blank");
+    expect(footer.getByRole("link", { name: ad })).toHaveAttribute("rel", "noopener noreferrer");
   });
   const harita = screen.getByTitle(`Örnek konum · ${konum}`);
   expect(new URL(harita.src).searchParams.get("q")).toBe(konum);

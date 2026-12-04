@@ -60,11 +60,13 @@ export default function UrunSlider() {
       >
         <div className="row g-0 align-items-center" aria-live={beklet || hareketAzalt ? "polite" : "off"}>
           <div className="col-md-6 floriva-slider__media">
-            <img className="floriva-slider__image" src={buket.gorsel} alt={buket.ad} />
+            <Link to={`/urun/${buket.slug}`} aria-label={`${buket.ad} ürün detayını aç`}>
+              <img className="floriva-slider__image" src={buket.gorsel} alt={buket.ad} />
+            </Link>
           </div>
           <div className="col-md-6 floriva-slider__content">
             <p className="mb-2">{buket.tur}</p>
-            <h3 className="mb-3">{buket.ad}</h3>
+            <h3 className="mb-3"><Link className="floriva-slider__title-link" to={`/urun/${buket.slug}`}>{buket.ad}</Link></h3>
             <p className="mb-3">{buket.aciklama}</p>
             <p className="fw-bold mb-3">{buket.fiyat.toLocaleString("tr-TR")} TL</p>
             <Link className="button button--flex" to={`/urun/${buket.slug}`}>

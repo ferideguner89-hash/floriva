@@ -7,11 +7,18 @@ import { kurumsalFirma } from "./kurumsalVarsayilanlar";
 
 const sosyalIkonlar = { Facebook: FaFacebookF, Instagram: FaInstagram, Pinterest: FaPinterestP };
 
+function guvenliSosyalUrl(deger) {
+  try {
+    const url = new URL(deger);
+    return url.protocol === "https:" && Boolean(url.hostname) && !url.username && !url.password;
+  } catch { return false; }
+}
+
 export default function Footer() {
   const iletisim = useSelector(kurumsalSayfa("iletisim"));
   const { demo, adres, demoHaritaKonumu, telefon, musteriIliskileriEposta, sosyalMedya, tasarimci } = kurumsalFirma(iletisim);
   const adresEtiketi = demo ? (adres === demoHaritaKonumu ? "Örnek konum" : "Örnek iletişim adresi") : "Adres";
-  const hesaplar = sosyalMedya.filter(({ url }) => demo || url);
+  const hesaplar = sosyalMedya.filter(({ url }) => guvenliSosyalUrl(url));
   const tasarimciAdi = tasarimci && tasarimci !== "AD SOYAD" ? tasarimci : "Feride Güner";
 
   return (
@@ -27,7 +34,7 @@ export default function Footer() {
                 {hesaplar.map(({ ad, url }) => {
                   const Ikon = sosyalIkonlar[ad];
                   const icerik = <>{Ikon && <Ikon aria-hidden="true" />}{ad}</>;
-                  return <li key={ad}>{url ? <a href={url}>{icerik}</a> : <span>{icerik}</span>}</li>;
+                  return <li key={ad}>{url ? <a href={url} target="_blank" rel="noopener noreferrer">{icerik}</a> : <span>{icerik}</span>}</li>;
                 })}
               </ul>
             </>
@@ -65,7 +72,6 @@ export default function Footer() {
       </div>
       <div className="floriva-footer__signoff container">
         <p className="mb-1 fw-bold">© 2026 Floriva</p>
-        {demo && <p className="mb-1">Floriva bir eğitim projesidir. Konum ve iletişim bilgileri örnek amaçlıdır.</p>}
         <p className="mb-0">Tasarım ve Geliştirme: {tasarimciAdi}</p>
       </div>
     </footer>
