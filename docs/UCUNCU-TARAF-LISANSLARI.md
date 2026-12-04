@@ -1,13 +1,16 @@
-# Üçüncü taraf kaynakları ve lisanslar
+## Seçilen şablon ve özelleştirme süreci
 
-## Tarihsel kaynak ve güncel arayüz
+Floriva projesinde Gardenium responsive tasarımı başlangıç şablonu olarak seçilmiştir.
 
-Floriva, Ankit Kumar’ın Gardenium projesinden başladı. İlk kaynak ağaçlarından biri `769f6ab` olarak kaydedildi. Gardenium ve Bedimcode’un Responsive Plants Website çalışması geliştirme geçmişi için anılmaya devam eder.
+- Şablon adı: Gardenium
+- Geliştirici: Ankit Kumar
+- Şablon adresi: https://github.com/ankitsimari/Gardenium
 
-Ana stil dosyası, gezinme, alt bilgi, ana sayfa tanıtımı, sipariş adımları, özellik kartları, katalog kartları ve yönetim panelleri güncel ağaçta Floriva için bağımsız olarak yazıldı. Kaynakla yapılan karşılaştırmada satır dizileri eşleşen başlangıç ve performans ölçüm kodu Create React App altyapısından geliyor. Create React App MIT lisanslıdır. Gardenium ve Bedimcode için yeniden dağıtım izni doğrulanmadı. Eski commit’lerdeki kaynaklar ve görseller kendi izin durumlarına tabidir. [Gardenium](https://github.com/ankitsimari/Gardenium) · [Bedimcode](https://github.com/bedimcode/responsive-plants-website) · [Create React App lisansı](https://github.com/react/create-react-app/blob/v5.0.1/LICENSE)
+Başlangıçta Gardenium kaynak uygulaması projeye aktarılmış, sonrasında arayüz ve uygulama işlevleri Floriva'nın gereksinimlerine göre yeniden geliştirilmiştir.
 
-Yeni arayüzde açık lisanslı hazır arayüz bileşenleri olarak Bootstrap 5.3.2 ızgarası, form kontrolleri, tablolar ve yardımcı sınıflar ile Material UI Drawer ve Button kullanılır. Floriva’nın sayfa tasarımları projeye özgüdür. Bileşen tabanlı yaklaşımın dersin hazır şablon şartı için kabulü öğretim elemanının değerlendirmesine bağlıdır. [Bootstrap lisansı](https://getbootstrap.com/docs/5.3/about/license/) · [Material UI lisansı](https://github.com/mui/material-ui/blob/v5.14.16/LICENSE)
+Güncel arayüzde Bootstrap ve Material UI bileşenleri kullanılmıştır. Bitki fotoğrafları Pexels üzerinden temin edilmiştir.
 
+Gardenium ile ilişkili Bedimcode tasarımına ait kaynak atıfları korunmaktadır. Her iki kaynağın yeniden dağıtım izinleri doğrulanmamıştır. Eski kaynak dosyaları kendi izin koşullarına tabidir.
 ## CSS, simgeler ve hizmetler
 
 | Kaynak | Lisans ve kullanım |
